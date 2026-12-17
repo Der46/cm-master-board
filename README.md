@@ -22,7 +22,18 @@
 - **成員明細表**：前三名獎牌標示，點欄位標題可排序，點任一列即切換走勢圖（手機版會自動捲回圖表）
 - **可分享的網址**：篩選、排序與選取的成員都會寫進網址，「複製目前畫面連結」即可貼到群組
 - **CSV 檔**：整理好的分數表放在 [`data/scores.csv`](data/scores.csv)，可直接用 Excel 開啟
-- **可安裝成 App**：附 SVG / PNG 圖示與 Web App Manifest，手機可「加入主畫面」
+- **可安裝成 App（PWA）**：點右上角「下載 App」即可裝到手機桌面，離線時也能看上次的成績
+- **手機 App 版面**：底部「總覽 / 排行 / 個人」分頁、固定篩選列與清單式排行
+
+## 安裝到手機桌面
+
+| 裝置 | 做法 |
+| --- | --- |
+| Android（Chrome、Edge 等） | 點「下載 App」→「安裝」 |
+| iPhone / iPad | 點「下載 App」看步驟：分享 → 加入主畫面 → 加入（iOS 不允許網頁直接安裝） |
+| 從 LINE 點開 | 點「下載 App」→「用瀏覽器開啟」，再照上面的做法安裝 |
+
+已經從桌面開啟時不會顯示「下載 App」。資料和網頁每次開啟都會先抓最新的，安裝後不需要手動更新。
 
 ## 運作方式
 
@@ -130,8 +141,10 @@ python -m http.server 8000
 ├── icon.svg                # App 圖示（向量原檔）
 ├── icon-180.png            # Apple touch icon
 ├── icon-192.png            # PWA 圖示
-├── icon-512.png            # PWA 圖示 / maskable
+├── icon-512.png            # PWA 圖示
+├── icon-maskable-512.png   # Android 自適應圖示（內容縮在安全區內）
 ├── manifest.webmanifest    # Web App Manifest
+├── sw.js                   # Service Worker：離線快取
 ├── .nojekyll               # 讓 GitHub Pages 跳過 Jekyll 建置
 ├── data/
 │   ├── sheets/             # 每個時段分頁的原始 CSV + index.json

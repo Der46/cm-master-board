@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
 
     <title>CM大佬群專用記分板</title>
@@ -13,13 +13,17 @@
     <link rel="apple-touch-icon" href="./icon-180.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <meta name="theme-color" content="#f4f5f7" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="CM記分板" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <!-- crossorigin：讓 sw.js 能正常快取這些外部資源 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" crossorigin />
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js" crossorigin></script>
 
     <style>
         :root {
@@ -108,7 +112,7 @@
             display: flex;
             flex-direction: column;
             width: var(--sidebar-w);
-            padding: 20px 14px 16px;
+            padding: 20px 14px 16px max(14px, env(safe-area-inset-left));
             background: var(--card);
             border-right: 1px solid var(--border);
             overflow-y: auto;
@@ -217,7 +221,7 @@
             align-items: center;
             gap: 12px;
             height: 68px;
-            padding: 0 28px;
+            padding: 0 max(28px, env(safe-area-inset-right)) 0 max(28px, env(safe-area-inset-left));
             background: rgba(244, 245, 247, 0.86);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border);
@@ -296,7 +300,7 @@
         .content {
             max-width: 1440px;
             margin: 0 auto;
-            padding: 24px 28px 48px;
+            padding: 24px max(28px, env(safe-area-inset-right)) 48px max(28px, env(safe-area-inset-left));
         }
 
         .page-head {
@@ -994,6 +998,135 @@
         }
 
         /* ==========================================================
+   安裝 App
+   ========================================================== */
+        .install-btn {
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .install-btn[hidden] {
+            display: none;
+        }
+
+        /* 已經從主畫面開啟，不用再顯示安裝按鈕 */
+        @media (display-mode: standalone) {
+            .install-btn {
+                display: none;
+            }
+        }
+
+        .sheet {
+            width: min(420px, calc(100vw - 32px));
+            padding: 20px;
+            border: 0;
+            border-radius: 20px;
+            background: var(--card);
+            color: var(--text);
+            box-shadow: 0 20px 60px rgba(16, 24, 40, 0.25);
+        }
+
+        .sheet::backdrop {
+            background: rgba(17, 24, 39, 0.45);
+        }
+
+        .sheet-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sheet-head img {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+        }
+
+        .sheet-head h2 {
+            margin: 0;
+            font-size: 17px;
+        }
+
+        .sheet-head p {
+            margin: 3px 0 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .sheet-steps {
+            display: grid;
+            gap: 14px;
+            margin: 20px 0;
+            padding: 0;
+            list-style: none;
+            counter-reset: step;
+        }
+
+        .sheet-steps li {
+            position: relative;
+            min-height: 26px;
+            padding: 2px 0 0 38px;
+            font-size: 15px;
+            line-height: 1.5;
+            counter-increment: step;
+        }
+
+        .sheet-steps li::before {
+            content: counter(step);
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: grid;
+            place-items: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .sheet-steps .icon {
+            margin: 0 2px;
+            color: var(--primary);
+            vertical-align: -3px;
+        }
+
+        .sheet-note {
+            margin: 0 0 16px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .sheet-actions {
+            display: grid;
+            gap: 8px;
+        }
+
+        .sheet-actions :is(.btn-primary, .btn-ghost) {
+            justify-content: center;
+            height: 46px;
+            border-radius: 12px;
+            font-size: 15px;
+        }
+
+        .sheet-actions [hidden] {
+            display: none;
+        }
+
+        /* 只有手機版面才用到的元件 */
+        .app-title,
+        .tabbar,
+        .sort-tools,
+        .member-note,
+        .search-cancel,
+        .topbar .search-open-btn {
+            display: none;
+        }
+
+        /* ==========================================================
    Responsive
    ========================================================== */
         @media (max-width: 1200px) {
@@ -1072,59 +1205,189 @@
             }
         }
 
+        /* 手機：App 式版面 —— 頂部標題列、固定篩選列、底部分頁，一次只顯示一個分頁 */
         @media (max-width: 720px) {
+            :root {
+                --appbar-h: calc(56px + env(safe-area-inset-top));
+                --filter-h: 60px;
+                --tabbar-h: calc(58px + env(safe-area-inset-bottom));
+            }
+
             html {
-                scroll-padding-top: 70px;
+                scroll-padding-top: calc(var(--appbar-h) + var(--filter-h));
+                -webkit-tap-highlight-color: transparent;
+                -webkit-text-size-adjust: 100%;
             }
 
+            .sidebar,
+            .scrim,
+            body.nav-open .scrim,
+            .icon-btn.menu-btn {
+                display: none;
+            }
+
+            /* 頂部標題列 */
             .topbar {
-                height: 60px;
-                padding: 0 12px;
-                gap: 8px;
+                height: var(--appbar-h);
+                padding: env(safe-area-inset-top) 8px 0 16px;
+                gap: 4px;
+                background: var(--bg);
+                border-bottom: 0;
+                backdrop-filter: none;
             }
 
-            .search {
+            .app-title {
+                display: block;
                 flex: 1;
+                min-width: 0;
+                overflow: hidden;
+                font-size: 20px;
+                font-weight: 700;
+                letter-spacing: -0.01em;
+                text-overflow: ellipsis;
+                white-space: nowrap;
             }
 
+            .topbar-actions {
+                align-items: center;
+                gap: 0;
+            }
+
+            .topbar .icon-btn {
+                width: 44px;
+                height: 44px;
+                border: 0;
+                background: none;
+            }
+
+            .topbar .icon-btn:active {
+                background: var(--border);
+            }
+
+            .install-btn {
+                height: 36px;
+                margin: 0 4px;
+                padding: 0 12px;
+                font-size: 13px;
+            }
+
+            /* 搜尋平常收成圖示，點開後蓋掉整條標題列 */
+            .topbar .search-open-btn {
+                display: grid;
+            }
+
+            /* 排行分頁有自己的搜尋框 */
+            body[data-view="ranking"] .topbar .search-open-btn,
+            .search,
             .search kbd {
                 display: none;
             }
 
             .search input {
-                font-size: 16px;
+                height: 44px;
                 padding-right: 12px;
+                font-size: 16px;
+            }
+
+            body.search-open .search {
+                display: block;
+                flex: 1;
+            }
+
+            body.search-open .search-cancel {
+                display: block;
+                height: 44px;
+                padding: 0 10px;
+                font-size: 15px;
+            }
+
+            body.search-open :is(.app-title, .topbar-actions) {
+                display: none;
             }
 
             .content {
-                padding: 16px 12px 40px;
+                padding: 0 12px calc(var(--tabbar-h) + 20px);
             }
 
+            /* 篩選列：固定在標題列下方，每個分頁共用 */
+            .page-head {
+                position: sticky;
+                top: var(--appbar-h);
+                z-index: 35;
+                height: var(--filter-h);
+                margin: 0 -12px;
+                padding: 0 12px;
+                background: var(--bg);
+                border-bottom: 1px solid var(--border);
+            }
+
+            /* 標題已經顯示在標題列，這裡只留給螢幕報讀器 */
             .page-head h1 {
-                font-size: 22px;
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip-path: inset(50%);
+                white-space: nowrap;
             }
 
             .head-controls {
+                flex-wrap: nowrap;
+                gap: 8px;
                 width: 100%;
-            }
-
-            .head-controls .pill-select {
-                flex: 1 1 130px;
-                min-width: 0;
-                height: 44px;
-            }
-
-            .pill-select select {
-                width: 100%;
-                font-size: 16px;
             }
 
             .head-controls .btn-primary {
                 display: none;
             }
 
-            .kpis {
-                gap: 10px;
+            .pill-select {
+                min-width: 0;
+                height: 44px;
+                border-radius: 12px;
+            }
+
+            .head-controls .pill-select {
+                flex: 1 1 0;
+            }
+
+            .head-controls .pill-select:first-child {
+                flex-grow: 1.4;
+            }
+
+            /* 輸入元件的字至少 16px，iOS 點下去才不會自動放大畫面 */
+            .pill-select select {
+                width: 100%;
+                padding: 0 26px 0 34px;
+                background-position: right 9px center;
+                font-size: 16px;
+                text-overflow: ellipsis;
+            }
+
+            .pill-select .icon {
+                left: 11px;
+            }
+
+            /* 分頁切換 */
+            body[data-view="overview"] :is(#trendCard, #gaugeCard, #rankingCard),
+            body[data-view="ranking"] :is(.kpis, .layout),
+            body[data-view="person"] :is(.kpis, #periodCard, #rankingCard) {
+                display: none;
+            }
+
+            .kpis,
+            .layout {
+                gap: 12px;
+                margin: 12px 0;
+            }
+
+            #rankingCard {
+                margin-top: 12px;
+            }
+
+            .side-stack {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 12px;
             }
 
             .kpi {
@@ -1133,6 +1396,7 @@
 
             .kpi-value {
                 font-size: 21px;
+                line-height: 1.4;
             }
 
             .kpi-value-row {
@@ -1145,27 +1409,43 @@
                 line-height: 1.4;
             }
 
-            .side-stack {
-                grid-template-columns: minmax(0, 1fr);
-            }
-
-            .trend-body {
-                grid-template-columns: minmax(0, 1fr);
-                padding: 8px 16px 0;
-            }
-
-            .trend-total {
-                font-size: 28px;
-            }
-
             .card-head {
                 padding: 16px 16px 0;
             }
 
-            /* 走勢卡：成員選單換到標題下方，整列寬 */
+            .bars-wrap {
+                height: 240px;
+            }
+
+            .pager-btn {
+                width: 44px;
+                height: 44px;
+            }
+
+            /* 個人分頁：成員選單放最上面，整列寬 */
             #trendCard .card-head {
-                flex-direction: column;
+                flex-direction: column-reverse;
                 align-items: stretch;
+            }
+
+            #chartTitle,
+            #gaugeCard .btn-ghost {
+                display: none;
+            }
+
+            .trend-body {
+                grid-template-columns: minmax(0, 1fr);
+                padding: 12px 16px 0;
+            }
+
+            .trend-name {
+                color: var(--text);
+                font-size: 17px;
+                font-weight: 700;
+            }
+
+            .trend-total {
+                font-size: 30px;
             }
 
             .substats {
@@ -1181,6 +1461,19 @@
                 font-size: 16px;
             }
 
+            .member-note:not(:empty) {
+                display: block;
+                margin: -4px 16px 16px;
+                color: var(--muted);
+                font-size: 13px;
+                line-height: 1.5;
+                overflow-wrap: anywhere;
+            }
+
+            .gauge-hint {
+                margin-bottom: 0;
+            }
+
             .combo,
             .field-search {
                 width: 100%;
@@ -1192,56 +1485,91 @@
                 font-size: 16px;
             }
 
-            .pager-btn {
-                width: 40px;
-                height: 40px;
+            .combo-option {
+                min-height: 44px;
             }
 
-            /* 排行卡：搜尋框換到標題下方 */
+            /* 排行分頁：搜尋、排序工具列 */
             #rankingCard .card-head {
-                flex-direction: column;
-                align-items: stretch;
+                padding: 12px 12px 0;
+            }
+
+            #rankingCard .card-head > :first-child {
+                display: none;
             }
 
             .table-tools {
+                flex: 1;
                 flex-wrap: wrap;
+                min-width: 0;
             }
 
-            .btn-ghost {
-                height: 40px;
-                padding: 0 18px;
+            .sort-tools {
+                display: flex;
+                gap: 8px;
             }
 
-            /* table → cards */
+            .sort-tools .pill-select {
+                width: 142px;
+            }
+
+            .sort-tools .icon-btn {
+                width: 44px;
+                height: 44px;
+                border-radius: 12px;
+            }
+
+            #resultCount {
+                margin-left: auto;
+            }
+
+            #clearFiltersBtn {
+                min-height: 44px;
+            }
+
+            /* table → App 清單：名次 | 名字、隊伍 | 總分、平均與期數 */
             .table-wrap {
                 max-height: none;
-                padding: 0 12px 12px;
                 overflow: visible;
             }
 
-            table {
-                min-width: 0;
+            table,
+            tbody {
+                display: block;
             }
 
             thead {
                 display: none;
             }
 
-            tbody,
             tbody tr {
                 display: block;
+                border-top: 1px solid var(--border);
             }
 
-            tbody tr {
-                margin-bottom: 10px;
-                padding: 8px 14px;
-                border: 1px solid var(--border);
-                border-radius: 14px;
+            tbody tr[data-member] {
+                display: grid;
+                grid-template-columns: 40px minmax(0, 1fr) auto auto;
+                align-items: center;
+                gap: 4px 8px;
+                padding: 11px 14px 11px 12px;
+            }
+
+            tbody tr[data-member]:active {
+                background: var(--gray-soft);
             }
 
             tbody tr.is-selected {
-                border-color: var(--primary);
                 background: var(--primary-soft);
+                box-shadow: inset 3px 0 0 var(--primary);
+            }
+
+            tbody tr.is-selected .tag {
+                background: var(--card);
+            }
+
+            tbody tr:last-child {
+                border-radius: 0 0 var(--radius) var(--radius);
             }
 
             tbody tr:hover td,
@@ -1253,46 +1581,143 @@
 
             td,
             td:first-child {
-                display: grid;
-                grid-template-columns: 76px 1fr;
-                gap: 10px;
-                align-items: center;
-                padding: 6px 0;
+                display: block;
+                padding: 0;
                 border: 0;
             }
 
-            td:nth-child(7) {
-                display: grid;
+            td.rank {
+                grid-row: 1 / 3;
+                font-size: 13px;
+                text-align: center;
             }
 
-            td::before {
-                content: attr(data-label);
-                color: var(--faint);
+            td.rank [aria-hidden] {
+                display: block;
+                font-size: 20px;
+                line-height: 1.2;
+            }
+
+            .member {
+                min-width: 0;
+                font-size: 15px;
+                overflow-wrap: anywhere;
+            }
+
+            td.score {
+                grid-column: 3 / 5;
+                grid-row: 1;
+                font-size: 16px;
+                font-weight: 700;
+                text-align: right;
+            }
+
+            td:nth-child(3) {
+                grid-column: 2;
+                grid-row: 2;
+            }
+
+            td:nth-child(3) .tag {
+                padding: 2px 8px;
+                font-size: 11px;
+            }
+
+            td:is(:nth-child(5), :nth-child(6), :nth-child(7), :nth-child(8)) {
+                grid-row: 2;
+                color: var(--muted);
                 font-size: 12px;
-                font-weight: 600;
             }
 
-            .note {
-                max-width: none;
-                white-space: normal;
+            td:is(:nth-child(5), :nth-child(6), :nth-child(7))::before {
+                content: attr(data-label) " ";
             }
 
-            .empty {
+            /* 第二行平常放平均分；依最高 / 最低單期排序時換成該欄位 */
+            td:is(:nth-child(6), :nth-child(7)),
+            tbody:is([data-sort="max"], [data-sort="min"]) td:nth-child(5) {
+                display: none;
+            }
+
+            tbody[data-sort="max"] td:nth-child(6),
+            tbody[data-sort="min"] td:nth-child(7) {
                 display: block;
             }
 
-            .empty::before {
+            /* 備註只留一行，全文在個人分頁 */
+            td.note {
+                grid-column: 2 / -1;
+                width: auto;
+                max-width: none;
+                font-size: 12px;
+            }
+
+            td.note.is-empty {
                 display: none;
+            }
+
+            td.empty {
+                padding: 40px 20px;
+            }
+
+            .empty .link-btn {
+                min-height: 44px;
+            }
+
+            /* 底部分頁 */
+            .tabbar {
+                position: fixed;
+                inset: auto 0 0;
+                z-index: 40;
+                display: flex;
+                height: var(--tabbar-h);
+                padding-bottom: env(safe-area-inset-bottom);
+                background: var(--card);
+                border-top: 1px solid var(--border);
+            }
+
+            .tab {
+                display: flex;
+                flex: 1;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 3px;
+                border: 0;
+                background: none;
+                color: var(--muted);
+                font-size: 11px;
+                font-weight: 600;
+                cursor: pointer;
+            }
+
+            .tab .icon {
+                width: 23px;
+                height: 23px;
+            }
+
+            .tab[aria-current] {
+                color: var(--primary);
+            }
+
+            .tab:focus-visible {
+                outline-offset: -3px;
+            }
+
+            .toast {
+                bottom: calc(var(--tabbar-h) + 16px);
+                width: max-content;
+                max-width: calc(100vw - 32px);
+                border-radius: 16px;
             }
 
             .back-to-first-btn {
                 position: fixed;
                 right: 14px;
-                bottom: 18px;
+                bottom: calc(var(--tabbar-h) + 14px);
                 z-index: 30;
                 display: inline-flex;
                 align-items: center;
-                height: 42px;
+                height: 44px;
                 padding: 0 16px;
                 border: 0;
                 border-radius: 999px;
@@ -1311,6 +1736,15 @@
                 opacity: 1;
                 transform: none;
                 pointer-events: auto;
+            }
+
+            /* 安裝說明貼在畫面底部 */
+            .sheet {
+                width: 100%;
+                max-width: none;
+                margin: auto 0 0;
+                padding-bottom: calc(20px + env(safe-area-inset-bottom));
+                border-radius: 20px 20px 0 0;
             }
         }
     </style>
@@ -1333,6 +1767,13 @@
         <symbol id="i-down" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9" /></symbol>
         <symbol id="i-left" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6" /></symbol>
         <symbol id="i-right" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6" /></symbol>
+        <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></symbol>
+        <symbol id="i-share" viewBox="0 0 24 24"><path d="M8 9H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-2" /><polyline points="8 6 12 2 16 6" /><line x1="12" y1="2" x2="12" y2="15" /></symbol>
+        <symbol id="i-add" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" /><line x1="12" y1="8" x2="12" y2="16" /><line x1="8" y1="12" x2="16" y2="12" /></symbol>
+        <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="12" cy="19" r="1" /></symbol>
+        <symbol id="i-sort" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6" /><line x1="4" y1="12" x2="14" y2="12" /><line x1="4" y1="18" x2="9" y2="18" /></symbol>
+        <symbol id="i-asc" viewBox="0 0 24 24"><line x1="12" y1="20" x2="12" y2="4" /><polyline points="6 10 12 4 18 10" /></symbol>
+        <symbol id="i-desc" viewBox="0 0 24 24"><line x1="12" y1="4" x2="12" y2="20" /><polyline points="6 14 12 20 18 14" /></symbol>
     </svg>
 
     <aside id="sidebar" class="sidebar" aria-label="側邊選單">
@@ -1360,15 +1801,25 @@
                 <svg class="icon"><use href="#i-menu" /></svg>
             </button>
 
+            <div id="appTitle" class="app-title" aria-hidden="true"></div>
+
             <label class="search">
                 <svg class="icon"><use href="#i-search" /></svg>
                 <input id="searchInput" type="search" placeholder="搜尋成員、備註、隊伍..." autocomplete="off" aria-label="搜尋成員" />
                 <kbd>/</kbd>
             </label>
+            <button id="searchCancelBtn" class="link-btn search-cancel" type="button">取消</button>
 
             <div class="topbar-actions">
+                <button id="searchOpenBtn" class="icon-btn search-open-btn" type="button" aria-label="搜尋">
+                    <svg class="icon"><use href="#i-search" /></svg>
+                </button>
                 <button id="copyLinkIconBtn" class="icon-btn" type="button" aria-label="複製目前畫面連結" title="複製目前畫面連結">
                     <svg class="icon"><use href="#i-link" /></svg>
+                </button>
+                <button id="installBtn" class="btn-primary install-btn" type="button">
+                    <svg class="icon"><use href="#i-download" /></svg>
+                    下載 App
                 </button>
             </div>
         </header>
@@ -1476,6 +1927,8 @@
                             </div>
                         </div>
                     </div>
+
+                    <p id="memberNote" class="member-note"></p>
                 </article>
 
                 <div class="side-stack">
@@ -1499,7 +1952,7 @@
                         </div>
                     </article>
 
-                    <article class="card">
+                    <article id="gaugeCard" class="card">
                         <div class="card-head">
                             <div>
                                 <h2 class="card-title">出席率</h2>
@@ -1527,6 +1980,13 @@
                             <svg class="icon"><use href="#i-search" /></svg>
                             <input id="rankSearch" type="search" placeholder="搜尋成員名次..." autocomplete="off" aria-label="在排行中搜尋成員" />
                         </label>
+                        <div class="sort-tools">
+                            <label class="pill-select">
+                                <svg class="icon"><use href="#i-sort" /></svg>
+                                <select id="sortSelect" aria-label="排序欄位"></select>
+                            </label>
+                            <button id="sortDirBtn" class="icon-btn" type="button"></button>
+                        </div>
                         <span id="resultCount"></span>
                         <button id="clearFiltersBtn" class="link-btn" type="button" hidden>清除篩選</button>
                     </div>
@@ -1554,6 +2014,29 @@
         </main>
     </div>
 
+    <nav class="tabbar" aria-label="分頁">
+        <button class="tab" type="button" data-tab="overview"><svg class="icon"><use href="#i-dashboard" /></svg>總覽</button>
+        <button class="tab" type="button" data-tab="ranking"><svg class="icon"><use href="#i-award" /></svg>排行</button>
+        <button class="tab" type="button" data-tab="person"><svg class="icon"><use href="#i-trend" /></svg>個人</button>
+    </nav>
+
+    <dialog id="installSheet" class="sheet" aria-labelledby="installTitle">
+        <div class="sheet-head">
+            <img src="./icon-192.png" alt="" />
+            <div>
+                <h2 id="installTitle">把記分板加到桌面</h2>
+                <p>像 App 一樣開啟，離線也能看上次的成績</p>
+            </div>
+        </div>
+        <ol id="installSteps" class="sheet-steps"></ol>
+        <p id="installNote" class="sheet-note"></p>
+        <div class="sheet-actions">
+            <button id="openExternalBtn" class="btn-primary" type="button">用瀏覽器開啟</button>
+            <button id="installCopyBtn" class="btn-ghost" type="button">複製連結</button>
+            <button id="installCloseBtn" class="btn-ghost" type="button">關閉</button>
+        </div>
+    </dialog>
+
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
     <script>
@@ -1567,6 +2050,7 @@
         const TEAM_COLOR = { 主隊: "#2563eb", 二隊: "#16a34a", 三隊: "#f97316", 四隊: "#7c3aed", 未標註: "#9ca3af" };
         const MEDALS = ["🥇", "🥈", "🥉"];
         const BAR_PERIODS = 8;
+        const RELOAD_AFTER = 30 * 60 * 1000;  // 切回畫面時，距離上次讀取超過這個時間就重抓
 
         const COLORS = {
             primary: "#2563eb",
@@ -1594,6 +2078,14 @@
         let isLoading = true;
         let loadError = "";
         let urlStateApplied = false;
+        let generatedAt = "";
+        let lastLoadAt = 0;
+
+        // 手機版一次只顯示一個分頁，值是標題列的文字
+        const VIEWS = { overview: "CM記分板", ranking: "成員排行", person: "個人走勢" };
+        const mobileQuery = window.matchMedia("(max-width: 720px)");
+        const viewScroll = {};  // 各分頁離開時的捲動位置
+        let currentView = "overview";
 
         const $ = id => document.getElementById(id);
 
@@ -1609,6 +2101,8 @@
             barPrev: $("barPrev"),
             barNext: $("barNext"),
             clearFiltersBtn: $("clearFiltersBtn"),
+            sortSelect: $("sortSelect"),
+            sortDirBtn: $("sortDirBtn"),
             teamNav: $("teamNav"),
 
             statMembers: $("statMembers"),
@@ -1633,6 +2127,7 @@
             memberMax: $("memberMax"),
             memberMin: $("memberMin"),
             memberCount: $("memberCount"),
+            memberNote: $("memberNote"),
 
             gaugeSvg: $("gaugeSvg"),
             gaugeValue: $("gaugeValue"),
@@ -1641,6 +2136,9 @@
 
             tableHeadRow: $("tableHeadRow"),
             memberTableBody: $("memberTableBody"),
+            appTitle: $("appTitle"),
+            installBtn: $("installBtn"),
+            installSheet: $("installSheet"),
             toast: $("toast")
         };
 
@@ -1704,18 +2202,20 @@
             };
         }
 
-        function showToast(message) {
+        function showToast(message, duration = 1800) {
             els.toast.textContent = message;
             els.toast.classList.add("is-visible");
 
             clearTimeout(showToast.timer);
-            showToast.timer = setTimeout(() => els.toast.classList.remove("is-visible"), 1800);
+            showToast.timer = setTimeout(() => els.toast.classList.remove("is-visible"), duration);
         }
 
         /************************************************************
          * 4. 讀取資料
          ************************************************************/
         async function loadData() {
+            lastLoadAt = Date.now();
+
             try {
                 // no-cache：每次都向伺服器確認是否有新資料，沒變就回 304，不用重新下載整個檔案
                 const response = await fetch(DATA_URL, { cache: "no-cache" });
@@ -1725,6 +2225,18 @@
                 }
 
                 const data = await response.json();
+
+                // sw.js 連不上網路時會回快取裡的資料
+                if (response.headers.get("X-From-Cache")) {
+                    lastLoadAt = 0;  // 不算讀取成功，恢復網路或切回畫面時再抓一次
+                    const date = new Date(data.generatedAt);
+                    showToast(`目前連不上網路，顯示 ${date.getMonth() + 1}/${date.getDate()} 的資料`, 3500);
+                }
+
+                // 切回 App 時重抓，資料沒變就不用重畫
+                if (generatedAt && data.generatedAt === generatedAt) return;
+                generatedAt = data.generatedAt;
+                loadError = "";
 
                 periods = Array.isArray(data.periods) ? data.periods : [];
                 periodByKey = new Map(periods.map((p, index) => [p.key, { ...p, order: index }]));
@@ -1748,11 +2260,12 @@
                 }
             } catch (error) {
                 console.error(error);
+                lastLoadAt = 0;
                 loadError = `資料讀取失敗：${error.message}`;
-            } finally {
-                isLoading = false;
-                refreshAll();
             }
+
+            isLoading = false;
+            refreshAll();
         }
 
         /************************************************************
@@ -1762,6 +2275,7 @@
             const params = new URLSearchParams(location.search);
 
             els.searchInput.value = params.get("q") || "";
+            setSearchOpen(Boolean(els.searchInput.value));
 
             const setIfExists = (select, value) => {
                 if (value && [...select.options].some(o => o.value === value)) {
@@ -1781,18 +2295,23 @@
             }
         }
 
-        function syncUrl(defaultMember) {
+        function syncUrl() {
             const params = new URLSearchParams();
             const keyword = normalizeText(els.searchInput.value);
 
             if (keyword) params.set("q", keyword);
             if (els.periodFilter.value !== "all") params.set("period", els.periodFilter.value);
             if (els.teamFilter.value !== "all") params.set("team", els.teamFilter.value);
-            if (selectedMember && selectedMember !== defaultMember) params.set("member", selectedMember);
+            if (selectedMember && selectedMember !== currentMembers[0]?.name) params.set("member", selectedMember);
             if (sortState.key !== "rank") params.set("sort", `${sortState.key}:${sortState.dir}`);
 
+            // 手機版記住目前分頁；有 member 時預設會開個人分頁，所以總覽也要寫出來
+            if (mobileQuery.matches && currentView !== (params.has("member") ? "person" : "overview")) {
+                params.set("view", currentView);
+            }
+
             const qs = params.toString();
-            history.replaceState(null, "", qs ? `?${qs}` : location.pathname);
+            history.replaceState({ ...history.state, view: currentView }, "", qs ? `?${qs}` : location.pathname);
         }
 
         /************************************************************
@@ -2102,6 +2621,11 @@
         }
 
         function renderSortIndicators() {
+            els.memberTableBody.dataset.sort = sortState.key;
+            els.sortSelect.value = sortState.key;
+            els.sortDirBtn.innerHTML = `<svg class="icon"><use href="#i-${sortState.dir}" /></svg>`;
+            els.sortDirBtn.setAttribute("aria-label", sortState.dir === "asc" ? "目前由小到大，點一下改成由大到小" : "目前由大到小，點一下改成由小到大");
+
             els.tableHeadRow.querySelectorAll("th[data-sort]").forEach(th => {
                 const active = th.dataset.sort === sortState.key;
 
@@ -2147,7 +2671,7 @@
                     <td data-label="最高單期" class="num">${formatNumber(member.max)}</td>
                     <td data-label="最低單期" class="num">${formatNumber(member.min)}</td>
                     <td data-label="參與" class="num">${formatNumber(member.count)} 期</td>
-                    <td data-label="備註" class="note" title="${escapeHtml(member.notesText)}">${escapeHtml(member.notesText)}</td>
+                    <td data-label="備註" class="note ${member.notesText === "-" ? "is-empty" : ""}" title="${escapeHtml(member.notesText)}">${escapeHtml(member.notesText)}</td>
                 </tr>
             `).join("");
         }
@@ -2171,6 +2695,7 @@
                 els.memberMax.textContent = "-";
                 els.memberMin.textContent = "-";
                 els.memberCount.textContent = "-";
+                els.memberNote.textContent = "";
                 return;
             }
 
@@ -2196,6 +2721,7 @@
             els.memberMax.textContent = formatNumber(member.max);
             els.memberMin.textContent = formatNumber(member.min);
             els.memberCount.textContent = formatNumber(member.count);
+            els.memberNote.textContent = member.notesText === "-" ? "" : `備註：${member.notesText}`;
 
             const ctx = document.getElementById("trendChart").getContext("2d");
 
@@ -2457,7 +2983,7 @@
             renderGauge(members);
 
             if (rawRows.length) renderPeriodChart();
-            if (urlStateApplied) syncUrl(members[0]?.name);
+            if (urlStateApplied) syncUrl();
 
             updateBackToFirstButtonVisibility();
         }
@@ -2468,15 +2994,32 @@
             selectedMember = memberName;
             refreshAll();
 
+            if (scroll && mobileQuery.matches) {
+                showView("person", { push: true, toTop: true });
+                return;
+            }
+
             if (scroll && els.trendCard.getBoundingClientRect().top < 0) {
                 els.trendCard.scrollIntoView({ behavior: "smooth", block: "start" });
             }
+        }
+
+        // 同一欄再選一次就反向
+        function sortBy(key) {
+            const defaultDir = key === "rank" || key === "name" ? "asc" : "desc";
+
+            sortState = sortState.key === key
+                ? { key, dir: sortState.dir === "asc" ? "desc" : "asc" }
+                : { key, dir: defaultDir };
+
+            refreshAll();
         }
 
         function clearFilters() {
             barEnd = null;
             els.rankSearch.value = "";
             els.searchInput.value = "";
+            setSearchOpen(false);
             els.periodFilter.value = "all";
             els.teamFilter.value = "all";
             refreshAll();
@@ -2506,10 +3049,9 @@
             const button = document.getElementById("backToFirstBtn");
             if (!button) return;
 
-            const isMobile = window.matchMedia("(max-width: 720px)").matches;
             const firstRow = els.memberTableBody.querySelector("tr[data-member]");
 
-            button.classList.toggle("is-visible", Boolean(isMobile && firstRow && firstRow.getBoundingClientRect().top < -80));
+            button.classList.toggle("is-visible", Boolean(mobileQuery.matches && firstRow && firstRow.getBoundingClientRect().top < -80));
         }
 
         /************************************************************
@@ -2631,15 +3173,14 @@
             const th = event.target.closest("th[data-sort]");
             if (!th) return;
 
-            const key = th.dataset.sort;
-            const defaultDir = key === "rank" || key === "name" ? "asc" : "desc";
-
-            sortState = sortState.key === key
-                ? { key, dir: sortState.dir === "asc" ? "desc" : "asc" }
-                : { key, dir: defaultDir };
-
-            refreshAll();
+            sortBy(th.dataset.sort);
         });
+
+        // 手機版沒有表頭可以點，改用選單和方向按鈕
+        els.sortSelect.append(...[...els.tableHeadRow.querySelectorAll("th[data-sort]")]
+            .map(th => new Option(th.textContent, th.dataset.sort)));
+        els.sortSelect.addEventListener("change", () => sortBy(els.sortSelect.value));
+        els.sortDirBtn.addEventListener("click", () => sortBy(sortState.key));
 
         els.memberTableBody.addEventListener("click", event => {
             if (event.target.closest("[data-action='clear-filters']")) {
@@ -2665,8 +3206,228 @@
         });
 
         /************************************************************
-         * 10. 初始化
+         * 10. 手機版分頁（總覽 / 排行 / 個人），桌機版三個分頁的內容同時顯示
          ************************************************************/
+        function showView(view, { push = false, toTop = false } = {}) {
+            const changed = view !== currentView;
+
+            if (changed) viewScroll[currentView] = window.scrollY;
+            currentView = view;
+
+            document.body.dataset.view = view;
+            els.appTitle.textContent = VIEWS[view];
+            document.querySelectorAll("[data-tab]").forEach(tab => {
+                if (tab.dataset.tab === view) tab.setAttribute("aria-current", "page");
+                else tab.removeAttribute("aria-current");
+            });
+
+            if (!mobileQuery.matches) return;
+
+            // 從排行點進個人時多留一筆紀錄，手機的「返回」才會回到排行，而不是離開 App
+            if (push && changed) history.pushState({ view, fromRanking: true }, "");
+            if (urlStateApplied) syncUrl();
+
+            if (changed) {
+                fitTotalScore();
+
+                // 圖表在隱藏的分頁裡寬度是 0，顯示後直接畫成正確大小，不要從 0 開始動畫
+                [trendChart, periodChart].forEach(chart => {
+                    if (!chart?.canvas.offsetParent) return;
+                    chart.resize();
+                    chart.update("none");
+                });
+            }
+
+            window.scrollTo({
+                top: changed && !toTop ? viewScroll[view] || 0 : 0,
+                behavior: changed ? "instant" : "smooth"
+            });
+            updateBackToFirstButtonVisibility();
+        }
+
+        function setSearchOpen(open) {
+            document.body.classList.toggle("search-open", open);
+        }
+
+        document.querySelector(".tabbar").addEventListener("click", event => {
+            const tab = event.target.closest("[data-tab]");
+            if (!tab) return;
+
+            // 上一筆紀錄就是排行，直接退回去，瀏覽紀錄才不會越堆越多
+            if (tab.dataset.tab === "ranking" && currentView !== "ranking" && history.state?.fromRanking) history.back();
+            else showView(tab.dataset.tab);
+        });
+
+        window.addEventListener("popstate", event => {
+            if (mobileQuery.matches) showView(event.state?.view || "overview");
+        });
+
+        $("searchOpenBtn").addEventListener("click", () => {
+            setSearchOpen(true);
+            els.searchInput.focus();
+        });
+
+        $("searchCancelBtn").addEventListener("click", () => {
+            setSearchOpen(false);
+            if (!els.searchInput.value) return;
+
+            els.searchInput.value = "";
+            refreshAll();
+        });
+
+        /************************************************************
+         * 11. 安裝成 App（PWA）
+         ************************************************************/
+        const UA = navigator.userAgent;
+        // iPadOS 的 Safari 會自稱 Macintosh，用觸控點數分辨
+        const IS_IOS = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+        const IS_ANDROID = /Android/.test(UA);
+        const IS_LINE = /\bLine\//i.test(UA);
+        // 聊天 / 社群 App 的內建瀏覽器都不能安裝，要先換到一般瀏覽器
+        const IS_IN_APP = IS_LINE || /FBAN|FBAV|FB_IAB|Instagram|MicroMessenger|; wv\)/.test(UA);
+
+        let installPrompt = null;
+
+        function isInstalledApp() {
+            return window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+        }
+
+        function inlineIcon(name) {
+            return `<svg class="icon" aria-hidden="true"><use href="#i-${name}" /></svg>`;
+        }
+
+        function getInstallGuide() {
+            if (IS_IN_APP) {
+                const browser = IS_IOS ? "Safari" : "Chrome";
+
+                return {
+                    steps: IS_LINE
+                        ? ["點下方按鈕，改用手機的瀏覽器開啟", "在瀏覽器裡再點一次「下載 App」"]
+                        : ["點畫面上的選單，選「用瀏覽器開啟」", `在 ${browser} 裡再點一次「下載 App」`],
+                    note: `目前是 App 內建的瀏覽器，沒辦法加到桌面。也可以複製連結，自己貼到 ${browser} 開啟。`
+                };
+            }
+
+            if (IS_IOS) {
+                return {
+                    steps: [
+                        `點瀏覽器的「分享」${inlineIcon("share")}（沒看到的話，先點「⋯」）`,
+                        `往下滑，選「加入主畫面」${inlineIcon("add")}`,
+                        "點右上角的「加入」"
+                    ],
+                    note: "找不到「加入主畫面」時，請複製連結，改用 Safari 開啟。"
+                };
+            }
+
+            if (IS_ANDROID) {
+                return {
+                    steps: [
+                        `點瀏覽器的選單 ${inlineIcon("more")}`,
+                        "選「加到主畫面」或「安裝應用程式」",
+                        "點「安裝」"
+                    ],
+                    note: "如果已經安裝過，直接從手機桌面開啟就可以了。沒有這個選項時，請複製連結，改用 Chrome 開啟。"
+                };
+            }
+
+            return {
+                steps: [
+                    "用 Chrome 或 Edge 開啟這個網頁",
+                    "點網址列右側的安裝圖示，或從選單選「安裝」"
+                ],
+                note: "Mac 的 Safari 請選「檔案 → 加入 Dock」。要裝在手機上，請用手機開啟同一個網址。"
+            };
+        }
+
+        function openInstallGuide() {
+            const guide = getInstallGuide();
+
+            $("installSteps").innerHTML = guide.steps.map(step => `<li>${step}</li>`).join("");
+            $("installNote").textContent = guide.note;
+            $("openExternalBtn").hidden = !IS_LINE;
+            els.installSheet.showModal();
+        }
+
+        // Android / 桌機的 Chrome、Edge：攔下瀏覽器的安裝提示，等使用者按按鈕再顯示
+        window.addEventListener("beforeinstallprompt", event => {
+            event.preventDefault();
+            installPrompt = event;
+        });
+
+        window.addEventListener("appinstalled", () => {
+            installPrompt = null;
+            els.installBtn.hidden = true;
+            showToast("安裝完成，可以從桌面開啟了");
+        });
+
+        els.installBtn.addEventListener("click", async () => {
+            if (!installPrompt) {
+                openInstallGuide();
+                return;
+            }
+
+            // 每個提示只能用一次
+            const prompt = installPrompt;
+            installPrompt = null;
+
+            try {
+                await prompt.prompt();
+            } catch (error) {
+                console.error(error);
+                openInstallGuide();
+            }
+        });
+
+        $("openExternalBtn").addEventListener("click", () => {
+            // LINE 看到這個參數會改用系統瀏覽器開啟
+            const url = new URL(location.href);
+            url.searchParams.set("openExternalBrowser", "1");
+            location.href = url.href;
+        });
+
+        $("installCopyBtn").addEventListener("click", () => {
+            els.installSheet.close();
+            copyLink();
+        });
+
+        $("installCloseBtn").addEventListener("click", () => els.installSheet.close());
+
+        // 點說明以外的暗色區域也能關閉
+        els.installSheet.addEventListener("click", event => {
+            if (event.target !== els.installSheet) return;
+
+            const box = els.installSheet.getBoundingClientRect();
+            const inside = event.clientX >= box.left && event.clientX <= box.right
+                && event.clientY >= box.top && event.clientY <= box.bottom;
+
+            if (!inside) els.installSheet.close();
+        });
+
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./sw.js").catch(error => console.error(error));
+            });
+        }
+
+        // App 常常在背景放好幾天，切回來或恢復網路時補抓新資料
+        function reloadIfStale() {
+            if (document.visibilityState === "visible" && Date.now() - lastLoadAt > RELOAD_AFTER) loadData();
+        }
+
+        document.addEventListener("visibilitychange", reloadIfStale);
+        window.addEventListener("online", reloadIfStale);
+
+        /************************************************************
+         * 12. 初始化
+         ************************************************************/
+        const urlParams = new URLSearchParams(location.search);
+        const urlView = urlParams.get("view") || "";
+
+        if (mobileQuery.matches) history.scrollRestoration = "manual";
+
+        // 從桌機分享、指定了成員的連結，在手機上直接開個人分頁
+        showView(Object.hasOwn(VIEWS, urlView) ? urlView : urlParams.get("member") ? "person" : "overview");
+        els.installBtn.hidden = isInstalledApp();
         createBackToFirstButton();
         refreshAll();
         loadData();

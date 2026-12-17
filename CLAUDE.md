@@ -28,6 +28,7 @@ Syntax checks (no CI runs these; do them by hand after edits):
 ```bash
 python -m py_compile scripts/fetch_sheets.py
 # index.html has one inline <script>; extract it and run node --check on the result
+node --check sw.js
 ```
 
 On Windows, `core.autocrlf` makes `data/scores.csv` show as modified after an offline rebuild even when `git diff` shows no content change — restore it with `git checkout -- data/scores.csv` rather than committing it.
@@ -68,7 +69,15 @@ These rules are also documented in README's 試算表格式 section — update b
 - Two separate searches: `searchInput` filters the underlying rows (affects ranks and stats); `rankSearch` only filters table rows, and ranks stay those among all members.
 - Trend chart compares the member to the per-period average of the same team/period filter, ignoring the keyword. Gauge = periods attended ÷ periods since the member's first appearance. Bar chart shows `BAR_PERIODS` (8) periods per page; `barEnd` pins paging, `null` follows the selected period.
 - **Shareable URLs:** `q`, `team`, `period`, `member` (omitted when it's the default top member), `sort` (`key:dir`) are written with `history.replaceState` and restored once on load.
+- **Mobile layout (≤ 720px):** app-style views switched by the bottom tab bar (`VIEWS`, `showView`, `body[data-view]` — CSS hides the other views; above 720px everything shows at once). `view` is added to the URL on mobile only. Tapping a ranking row pushes a history entry so the phone's back button returns to the ranking; everything else uses `replaceState`. The table header is hidden there, so sorting goes through `sortSelect` / `sortDirBtn`. Charts in a hidden view have zero width and are resized in `showView`.
 - `data/scores.json` format is consumed only here — change the script and page together.
+
+### PWA (`manifest.webmanifest`, `sw.js`)
+
+- `sw.js` is network-first (4 s timeout, then cache) for the page and `data/scores.json`, so normal edits and data syncs need no cache-version bump. Bump `VERSION` only when caching rules change; keep `CHART_URL` in step with the Chart.js URL in `index.html`. Cache names keep the `cm-master-board-` prefix because other projects share the `der46.github.io` origin.
+- Cached data is served with an `X-From-Cache` header, which `loadData` uses to show the offline toast and retry later.
+- `installBtn` uses the captured `beforeinstallprompt` when there is one; otherwise `getInstallGuide` shows steps for iOS, in-app browsers (LINE gets an `openExternalBrowser=1` link) or Android. It is hidden in standalone mode.
+- The manifest `id` must stay `/cm-master-board/`; changing it makes existing installs a different app.
 
 ## Conventions
 
