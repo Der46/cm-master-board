@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T02:09:36+00:00",
+ "generatedAt": "2026-12-26T02:01:32+00:00",
  "periods": [
   {
    "key": "0",
@@ -264,146 +264,6 @@
  "records": [
   {
    "period": "67285570",
-   "name": "真好",
-   "team": "主隊",
-   "score": 1612650,
-   "note": "V帳(Hui)"
-  },
-  {
-   "period": "67285570",
-   "name": "Yoki",
-   "team": "主隊",
-   "score": 1798400,
-   "note": "V帳拚搏隊長"
-  },
-  {
-   "period": "67285570",
-   "name": "LC",
-   "team": "主隊",
-   "score": 152103,
-   "note": "路人"
-  },
-  {
-   "period": "67285570",
-   "name": "偲凱",
-   "team": "主隊",
-   "score": 4170400,
-   "note": "V帳"
-  },
-  {
-   "period": "67285570",
-   "name": "Yvonne",
-   "team": "三隊",
-   "score": 3969200,
-   "note": "V帳"
-  },
-  {
-   "period": "67285570",
-   "name": "淑珍(林淑珍)",
-   "team": "主隊",
-   "score": 1504500,
-   "note": "V帳"
-  },
-  {
-   "period": "67285570",
-   "name": "Ivan",
-   "team": "主隊",
-   "score": 2019200,
-   "note": "V帳"
-  },
-  {
-   "period": "67285570",
-   "name": "仁澤",
-   "team": "主隊",
-   "score": 310500,
-   "note": "V帳"
-  },
-  {
-   "period": "67285570",
-   "name": "雅茹",
-   "team": "主隊",
-   "score": 1804450,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "Canh",
-   "team": "二隊",
-   "score": 555442,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "Eric",
-   "team": "主隊",
-   "score": 1828506,
-   "note": "V帳"
-  },
-  {
-   "period": "67285570",
-   "name": "俊龍",
-   "team": "主隊",
-   "score": 2472300,
-   "note": "V帳"
-  },
-  {
-   "period": "67285570",
-   "name": "Jane(Mandy Huang)",
-   "team": "二隊",
-   "score": 665076,
-   "note": "回歸(Mandy)"
-  },
-  {
-   "period": "67285570",
-   "name": "長權",
-   "team": "主隊",
-   "score": 1699606,
-   "note": "V帳"
-  },
-  {
-   "period": "67285570",
-   "name": "耀威",
-   "team": "四隊",
-   "score": 2413000,
-   "note": "V帳"
-  },
-  {
-   "period": "67285570",
-   "name": "寶寶(筱玲)",
-   "team": "四隊",
-   "score": 2404837,
-   "note": "回歸(筱玲)"
-  },
-  {
-   "period": "67285570",
-   "name": "勇智(明利)",
-   "team": "三隊",
-   "score": 1755680,
-   "note": "回歸(勇智)"
-  },
-  {
-   "period": "67285570",
-   "name": "Xiaoting(楊小婷)",
-   "team": "主隊",
-   "score": 942000,
-   "note": "V帳"
-  },
-  {
-   "period": "67285570",
-   "name": "Hiram(Hiram海藍(韋書))",
-   "team": "主隊",
-   "score": 3016642,
-   "note": "V帳"
-  },
-  {
-   "period": "67285570",
-   "name": "Boyuan",
-   "team": "三隊",
-   "score": 2076832,
-   "note": "社群Boyuan"
-  },
-  {
-   "period": "67285570",
    "name": "Kiki Hsu",
    "team": "三隊",
    "score": 2059000,
@@ -411,93 +271,9 @@
   },
   {
    "period": "67285570",
-   "name": "Shixuan(小丁)",
-   "team": "二隊",
-   "score": 2486837,
-   "note": "回歸(小丁)"
-  },
-  {
-   "period": "67285570",
-   "name": "雪櫻",
-   "team": "主隊",
-   "score": 1307815,
-   "note": "1/26轉主隊"
-  },
-  {
-   "period": "67285570",
-   "name": "Good(Cheng)",
+   "name": "Yvonne",
    "team": "三隊",
-   "score": 994600,
-   "note": "回歸(Cheng)"
-  },
-  {
-   "period": "67285570",
-   "name": "傑",
-   "team": "三隊",
-   "score": 2495968,
-   "note": "社群 森 12/7轉三"
-  },
-  {
-   "period": "67285570",
-   "name": "淑屏",
-   "team": "二隊",
-   "score": 458363,
-   "note": "1/26轉二隊成員"
-  },
-  {
-   "period": "67285570",
-   "name": "婉瑜",
-   "team": "三隊",
-   "score": 2043102,
-   "note": "V帳"
-  },
-  {
-   "period": "67285570",
-   "name": "沐晨(傳勝)",
-   "team": "四隊",
-   "score": 1188000,
-   "note": "回歸(傳勝)"
-  },
-  {
-   "period": "67285570",
-   "name": "小寶",
-   "team": "主隊",
-   "score": 2508800,
-   "note": "路人"
-  },
-  {
-   "period": "67285570",
-   "name": "Ting(Kang)",
-   "team": "主隊",
-   "score": 2888900,
-   "note": "V帳 clara"
-  },
-  {
-   "period": "67285570",
-   "name": "邱(健豪)",
-   "team": "主隊",
-   "score": 1826780,
-   "note": "V帳"
-  },
-  {
-   "period": "67285570",
-   "name": "麗君(11)",
-   "team": "三隊",
-   "score": 1102300,
-   "note": "V帳"
-  },
-  {
-   "period": "67285570",
-   "name": "世廷",
-   "team": "主隊",
-   "score": 1123843,
-   "note": "路人轉主隊"
-  },
-  {
-   "period": "67285570",
-   "name": "興哲",
-   "team": "主隊",
-   "score": 907581,
+   "score": 3969200,
    "note": "V帳"
   },
   {
@@ -509,45 +285,80 @@
   },
   {
    "period": "67285570",
-   "name": "Hlen",
-   "team": "三隊",
-   "score": 1973900,
-   "note": "路人"
+   "name": "Shixuan(小丁)",
+   "team": "二隊",
+   "score": 3017687,
+   "note": "回歸(小丁)"
   },
   {
    "period": "67285570",
-   "name": "芳芳(慶)",
-   "team": "主隊",
-   "score": 3236875,
+   "name": "思寶(寶)",
+   "team": "二隊",
+   "score": 1341057,
+   "note": ""
+  },
+  {
+   "period": "67285570",
+   "name": "幼幼(向向)",
+   "team": "二隊",
+   "score": 784500,
    "note": "V帳"
   },
   {
    "period": "67285570",
-   "name": "健豪B",
-   "team": "四隊",
-   "score": 1215950,
-   "note": "回歸(健豪)"
+   "name": "妤(IVAN)",
+   "team": "二隊",
+   "score": 482808,
+   "note": ""
   },
   {
    "period": "67285570",
-   "name": "Hui Qin(慧琴小號)",
+   "name": "建興",
+   "team": "二隊",
+   "score": 835756,
+   "note": ""
+  },
+  {
+   "period": "67285570",
+   "name": "小考(小丁)",
+   "team": "二隊",
+   "score": 1300500,
+   "note": ""
+  },
+  {
+   "period": "67285570",
+   "name": "Tz-Ling",
    "team": "三隊",
-   "score": 2126100,
-   "note": "回歸(慧琴)"
+   "score": 777452,
+   "note": "社群5/17三盾鎖14天 7/5三盾"
   },
   {
    "period": "67285570",
-   "name": "惠臻B遊",
-   "team": "四隊",
-   "score": 1664000,
-   "note": "B遊"
+   "name": "Wenxuan Li(xuannn)",
+   "team": "二隊",
+   "score": 1691500,
+   "note": ""
   },
   {
    "period": "67285570",
-   "name": "BlackTea(Boyuan)",
-   "team": "四隊",
-   "score": 1834195,
-   "note": "Boyuan小號"
+   "name": "李振郁",
+   "team": "二隊",
+   "score": 860153,
+   "note": ""
+  },
+  {
+   "period": "67285570",
+   "name": "Hoang",
+   "team": "三隊",
+   "score": 921916,
+   "note": "路人10/1移除 不同帳號入"
+  },
+  {
+   "period": "67285570",
+   "name": "光偉",
+   "team": "二隊",
+   "score": 1519912,
+   "note": ""
   },
   {
    "period": "67285570",
@@ -558,31 +369,108 @@
   },
   {
    "period": "67285570",
-   "name": "家真(健豪)",
+   "name": "Dennis",
    "team": "二隊",
-   "score": 1326950,
-   "note": "回歸(健豪)"
-  },
-  {
-   "period": "67285570",
-   "name": "Hue",
-   "team": "三隊",
-   "score": 1737811,
+   "score": 710690,
    "note": "路人"
   },
   {
    "period": "67285570",
-   "name": "萱(娟娟)",
-   "team": "三隊",
-   "score": 1790000,
-   "note": "回歸(娟娟)"
+   "name": "Chi Feng(秉益)",
+   "team": "二隊",
+   "score": 712500,
+   "note": ""
   },
   {
    "period": "67285570",
-   "name": "回歸(澤靜)B",
+   "name": "婉瑜",
+   "team": "三隊",
+   "score": 2043102,
+   "note": "V帳"
+  },
+  {
+   "period": "67285570",
+   "name": "芳期(小丁)",
+   "team": "三隊",
+   "score": 3103700,
+   "note": "回歸(小丁)"
+  },
+  {
+   "period": "67285570",
+   "name": "小雅(ling)",
    "team": "二隊",
-   "score": 1514815,
-   "note": "澤靜B"
+   "score": 828960,
+   "note": "Ya"
+  },
+  {
+   "period": "67285570",
+   "name": "小丹",
+   "team": "二隊",
+   "score": 1058500,
+   "note": "路人"
+  },
+  {
+   "period": "67285570",
+   "name": "麗君(曾麗君)",
+   "team": "二隊",
+   "score": 385350,
+   "note": ""
+  },
+  {
+   "period": "67285570",
+   "name": "MIRIAN",
+   "team": "三隊",
+   "score": 335410,
+   "note": "路人"
+  },
+  {
+   "period": "67285570",
+   "name": "芬英",
+   "team": "二隊",
+   "score": 298586,
+   "note": "錦卿的朋友"
+  },
+  {
+   "period": "67285570",
+   "name": "榮焜(焜)",
+   "team": "二隊",
+   "score": 1612577,
+   "note": ""
+  },
+  {
+   "period": "67285570",
+   "name": "筱青",
+   "team": "二隊",
+   "score": 700880,
+   "note": "陳筱青(筱青)"
+  },
+  {
+   "period": "67285570",
+   "name": "Alina",
+   "team": "三隊",
+   "score": 1102683,
+   "note": "邪惡教會隊伍"
+  },
+  {
+   "period": "67285570",
+   "name": "招賢",
+   "team": "二隊",
+   "score": 438119,
+   "note": "錦卿的朋友"
+  },
+  {
+   "period": "67285570",
+   "name": "Nina(柚子)",
+   "team": "二隊",
+   "score": 1056400,
+   "note": "轉二隊11/11"
+  },
+  {
+   "period": "67285570",
+   "name": "Keo",
+   "team": "二隊",
+   "score": 700000,
+   "note": "路人"
   },
   {
    "period": "67285570",
@@ -593,10 +481,633 @@
   },
   {
    "period": "67285570",
+   "name": "Ganesh",
+   "team": "三隊",
+   "score": 749300,
+   "note": ""
+  },
+  {
+   "period": "67285570",
+   "name": "郭珮玉",
+   "team": "三隊",
+   "score": 283000,
+   "note": ""
+  },
+  {
+   "period": "67285570",
+   "name": "Joan(三隊)",
+   "team": "二隊",
+   "score": 574300,
+   "note": "二隊Summer介紹"
+  },
+  {
+   "period": "67285570",
+   "name": "泓毅",
+   "team": "二隊",
+   "score": 1680500,
+   "note": ""
+  },
+  {
+   "period": "67285570",
+   "name": "戴文財",
+   "team": "二隊",
+   "score": 670112,
+   "note": ""
+  },
+  {
+   "period": "67285570",
+   "name": "家真(健豪)",
+   "team": "二隊",
+   "score": 1881700,
+   "note": "回歸(健豪)"
+  },
+  {
+   "period": "67285570",
+   "name": "Canh",
+   "team": "二隊",
+   "score": 555442,
+   "note": ""
+  },
+  {
+   "period": "67285570",
+   "name": "榆介",
+   "team": "三隊",
+   "score": 474800,
+   "note": ""
+  },
+  {
+   "period": "67285570",
+   "name": "珮綺(秉益)",
+   "team": "二隊",
+   "score": 402506,
+   "note": ""
+  },
+  {
+   "period": "67285570",
+   "name": "Duncan",
+   "team": "三隊",
+   "score": 212420,
+   "note": "路人"
+  },
+  {
+   "period": "67285570",
+   "name": "貴英(ㄚ頭)",
+   "team": "二隊",
+   "score": 211650,
+   "note": ""
+  },
+  {
+   "period": "67285570",
+   "name": "億凡",
+   "team": "二隊",
+   "score": 52800,
+   "note": ""
+  },
+  {
+   "period": "67285570",
+   "name": "Joy(Joan)",
+   "team": "主隊",
+   "score": 1293880,
+   "note": "主隊退轉二隊"
+  },
+  {
+   "period": "67285570",
+   "name": "傑",
+   "team": "三隊",
+   "score": 2495968,
+   "note": "社群 森 12/7轉三"
+  },
+  {
+   "period": "67285570",
+   "name": "錢來(莊錢來)",
+   "team": "二隊",
+   "score": 389006,
+   "note": ""
+  },
+  {
+   "period": "67285570",
+   "name": "小梅",
+   "team": "三隊",
+   "score": 362310,
+   "note": ""
+  },
+  {
+   "period": "67285570",
+   "name": "咖豪",
+   "team": "二隊",
+   "score": 432160,
+   "note": "路人"
+  },
+  {
+   "period": "67285570",
+   "name": "James(國謙)",
+   "team": "二隊",
+   "score": 707090,
+   "note": "國謙買的普號"
+  },
+  {
+   "period": "67285570",
+   "name": "Sandy",
+   "team": "三隊",
+   "score": 559806,
+   "note": ""
+  },
+  {
+   "period": "67285570",
+   "name": "17號(志宏)",
+   "team": "三隊",
+   "score": 724935,
+   "note": ""
+  },
+  {
+   "period": "67285570",
+   "name": "Angel",
+   "team": "二隊",
+   "score": 414222,
+   "note": "二隊芬英朋友"
+  },
+  {
+   "period": "67285570",
+   "name": "雪櫻",
+   "team": "主隊",
+   "score": 1307815,
+   "note": "1/26轉主隊"
+  },
+  {
+   "period": "67285570",
+   "name": "芬芳",
+   "team": "二隊",
+   "score": 367600,
+   "note": "二隊芬英朋友"
+  },
+  {
+   "period": "67285570",
+   "name": "NGHIA",
+   "team": "三隊",
+   "score": 1348686,
+   "note": "三隊Thuy介紹"
+  },
+  {
+   "period": "67285570",
+   "name": "俊男",
+   "team": "二隊",
+   "score": 863650,
+   "note": ""
+  },
+  {
+   "period": "67285570",
+   "name": "Linh(向向)",
+   "team": "三隊",
+   "score": 374400,
+   "note": ""
+  },
+  {
+   "period": "67285570",
+   "name": "錦卿",
+   "team": "二隊",
+   "score": 510600,
+   "note": "V帳"
+  },
+  {
+   "period": "67285570",
+   "name": "雅婷",
+   "team": "二隊",
+   "score": 1011620,
+   "note": "V帳"
+  },
+  {
+   "period": "67285570",
+   "name": "繼強(廖繼強)",
+   "team": "主隊",
+   "score": 414930,
+   "note": "二隊成員暫時轉主隊 6/18轉2隊"
+  },
+  {
+   "period": "67285570",
+   "name": "Thinh",
+   "team": "三隊",
+   "score": 900250,
+   "note": "路人"
+  },
+  {
+   "period": "67285570",
+   "name": "Han(越南)",
+   "team": "三隊",
+   "score": 329600,
+   "note": "路人"
+  },
+  {
+   "period": "67285570",
+   "name": "秉煊",
+   "team": "二隊",
+   "score": 635505,
+   "note": ""
+  },
+  {
+   "period": "67285570",
+   "name": "惠英(白色帽子)",
+   "team": "三隊",
+   "score": 390450,
+   "note": "路人"
+  },
+  {
+   "period": "67285570",
+   "name": "Hue",
+   "team": "三隊",
+   "score": 1737811,
+   "note": "路人"
+  },
+  {
+   "period": "67285570",
+   "name": "淑屏",
+   "team": "二隊",
+   "score": 458363,
+   "note": "1/26轉二隊成員"
+  },
+  {
+   "period": "67285570",
+   "name": "回歸(澤靜)B",
+   "team": "二隊",
+   "score": 1514815,
+   "note": "澤靜B"
+  },
+  {
+   "period": "67285570",
+   "name": "Hlen",
+   "team": "三隊",
+   "score": 1973900,
+   "note": "路人"
+  },
+  {
+   "period": "67285570",
+   "name": "ABDOO",
+   "team": "三隊",
+   "score": 626303,
+   "note": "三隊Mona介紹"
+  },
+  {
+   "period": "67285570",
+   "name": "Duc",
+   "team": "三隊",
+   "score": 353500,
+   "note": "路人"
+  },
+  {
+   "period": "67285570",
+   "name": "Thuy(二隊)",
+   "team": "二隊",
+   "score": 1573000,
+   "note": "三隊也有一個同名"
+  },
+  {
+   "period": "67285570",
+   "name": "進隆",
+   "team": "二隊",
+   "score": 461500,
+   "note": "路人"
+  },
+  {
+   "period": "67285570",
+   "name": "源平",
+   "team": "二隊",
+   "score": 438685,
+   "note": "路人"
+  },
+  {
+   "period": "67285570",
+   "name": "Fang(芳芳)",
+   "team": "三隊",
+   "score": 3404950,
+   "note": "回歸(芳芳)"
+  },
+  {
+   "period": "67285570",
+   "name": "Thuy",
+   "team": "三隊",
+   "score": 1666011,
+   "note": "路人"
+  },
+  {
+   "period": "67285570",
+   "name": "Quan",
+   "team": "三隊",
+   "score": 708013,
+   "note": "路人"
+  },
+  {
+   "period": "67285570",
+   "name": "米娜(世廷)",
+   "team": "三隊",
+   "score": 1479229,
+   "note": "路人"
+  },
+  {
+   "period": "67285570",
+   "name": "Yan Liang",
+   "team": "三隊",
+   "score": 277000,
+   "note": "路人有入隊伍群"
+  },
+  {
+   "period": "67285570",
    "name": "Yaso",
    "team": "三隊",
    "score": 2079377,
    "note": "Mona介紹"
+  },
+  {
+   "period": "67285570",
+   "name": "佳佳",
+   "team": "二隊",
+   "score": 8100,
+   "note": "V帳"
+  },
+  {
+   "period": "67285570",
+   "name": "Chun(Ting)",
+   "team": "三隊",
+   "score": 2485850,
+   "note": "回歸(Ting)"
+  },
+  {
+   "period": "67285570",
+   "name": "Boyuan",
+   "team": "三隊",
+   "score": 2076832,
+   "note": "社群Boyuan"
+  },
+  {
+   "period": "67285570",
+   "name": "麗君(11)",
+   "team": "三隊",
+   "score": 1102300,
+   "note": "V帳"
+  },
+  {
+   "period": "67285570",
+   "name": "佳慧(世廷)",
+   "team": "三隊",
+   "score": 1799559,
+   "note": "路人"
+  },
+  {
+   "period": "67285570",
+   "name": "宜芳",
+   "team": "三隊",
+   "score": 756200,
+   "note": "V帳轉三隊"
+  },
+  {
+   "period": "67285570",
+   "name": "Phong",
+   "team": "三隊",
+   "score": 594198,
+   "note": ""
+  },
+  {
+   "period": "67285570",
+   "name": "Sakya",
+   "team": "二隊",
+   "score": 946100,
+   "note": "V帳"
+  },
+  {
+   "period": "67285570",
+   "name": "博凱",
+   "team": "三隊",
+   "score": 1407077,
+   "note": "社群B遊1729179"
+  },
+  {
+   "period": "67285570",
+   "name": "Karem",
+   "team": "三隊",
+   "score": 1337800,
+   "note": ""
+  },
+  {
+   "period": "67285570",
+   "name": "真(碧真)",
+   "team": "二隊",
+   "score": 859006,
+   "note": ""
+  },
+  {
+   "period": "67285570",
+   "name": "明",
+   "team": "二隊",
+   "score": 483865,
+   "note": "路人"
+  },
+  {
+   "period": "67285570",
+   "name": "Lilian(Tata bear)",
+   "team": "三隊",
+   "score": 561510,
+   "note": "5/28轉三隊"
+  },
+  {
+   "period": "67285570",
+   "name": "偲凱",
+   "team": "主隊",
+   "score": 4170400,
+   "note": "V帳"
+  },
+  {
+   "period": "67285570",
+   "name": "真好",
+   "team": "主隊",
+   "score": 1612650,
+   "note": "V帳(Hui)"
+  },
+  {
+   "period": "67285570",
+   "name": "Ting(Kang)",
+   "team": "主隊",
+   "score": 2888900,
+   "note": "V帳 clara"
+  },
+  {
+   "period": "67285570",
+   "name": "Hiram(Hiram海藍(韋書))",
+   "team": "主隊",
+   "score": 3016642,
+   "note": "V帳"
+  },
+  {
+   "period": "67285570",
+   "name": "Yoki",
+   "team": "主隊",
+   "score": 1798400,
+   "note": "V帳拚搏隊長"
+  },
+  {
+   "period": "67285570",
+   "name": "芳芳(慶)",
+   "team": "主隊",
+   "score": 3236875,
+   "note": "V帳"
+  },
+  {
+   "period": "67285570",
+   "name": "Wanchi",
+   "team": "主隊",
+   "score": 4154000,
+   "note": "V帳"
+  },
+  {
+   "period": "67285570",
+   "name": "耀威",
+   "team": "四隊",
+   "score": 2413000,
+   "note": "V帳"
+  },
+  {
+   "period": "67285570",
+   "name": "長權",
+   "team": "主隊",
+   "score": 1699606,
+   "note": "V帳"
+  },
+  {
+   "period": "67285570",
+   "name": "Eric",
+   "team": "主隊",
+   "score": 1828506,
+   "note": "V帳"
+  },
+  {
+   "period": "67285570",
+   "name": "Ivan",
+   "team": "主隊",
+   "score": 2019200,
+   "note": "V帳"
+  },
+  {
+   "period": "67285570",
+   "name": "俊龍",
+   "team": "主隊",
+   "score": 2472300,
+   "note": "V帳"
+  },
+  {
+   "period": "67285570",
+   "name": "小寶",
+   "team": "主隊",
+   "score": 2508800,
+   "note": "路人"
+  },
+  {
+   "period": "67285570",
+   "name": "Gigi",
+   "team": "主隊",
+   "score": 2178500,
+   "note": "二隊轉主隊(小丁老婆)"
+  },
+  {
+   "period": "67285570",
+   "name": "寶寶(筱玲)",
+   "team": "四隊",
+   "score": 2404837,
+   "note": "回歸(筱玲)"
+  },
+  {
+   "period": "67285570",
+   "name": "雅茹",
+   "team": "主隊",
+   "score": 1804450,
+   "note": ""
+  },
+  {
+   "period": "67285570",
+   "name": "沐晨(傳勝)",
+   "team": "四隊",
+   "score": 1188000,
+   "note": "回歸(傳勝)"
+  },
+  {
+   "period": "67285570",
+   "name": "健豪B",
+   "team": "四隊",
+   "score": 1215950,
+   "note": "回歸(健豪)"
+  },
+  {
+   "period": "67285570",
+   "name": "邱(健豪)",
+   "team": "主隊",
+   "score": 1826780,
+   "note": "V帳"
+  },
+  {
+   "period": "67285570",
+   "name": "乾媽(惠臻)",
+   "team": "主隊",
+   "score": 1516200,
+   "note": "V帳"
+  },
+  {
+   "period": "67285570",
+   "name": "Kevin(夠麻吉)",
+   "team": "主隊",
+   "score": 1445800,
+   "note": "2026/6/4轉主隊"
+  },
+  {
+   "period": "67285570",
+   "name": "仁澤",
+   "team": "主隊",
+   "score": 310500,
+   "note": "V帳"
+  },
+  {
+   "period": "67285570",
+   "name": "BlackTea(Boyuan)",
+   "team": "四隊",
+   "score": 1834195,
+   "note": "Boyuan小號"
+  },
+  {
+   "period": "67285570",
+   "name": "秋田(勇智)",
+   "team": "主隊",
+   "score": 1796461,
+   "note": ""
+  },
+  {
+   "period": "67285570",
+   "name": "Joan",
+   "team": "主隊",
+   "score": 1207685,
+   "note": ""
+  },
+  {
+   "period": "67285570",
+   "name": "惠臻B遊",
+   "team": "四隊",
+   "score": 1664000,
+   "note": "B遊"
+  },
+  {
+   "period": "67285570",
+   "name": "Lin",
+   "team": "主隊",
+   "score": 794056,
+   "note": ""
+  },
+  {
+   "period": "67285570",
+   "name": "淑珍(林淑珍)",
+   "team": "主隊",
+   "score": 1504500,
+   "note": "V帳"
+  },
+  {
+   "period": "67285570",
+   "name": "Jane Lee",
+   "team": "主隊",
+   "score": 973100,
+   "note": ""
   },
   {
    "period": "67285570",
@@ -607,9 +1118,415 @@
   },
   {
    "period": "67285570",
+   "name": "啟賢",
+   "team": "主隊",
+   "score": 1303000,
+   "note": "(康啟賢)"
+  },
+  {
+   "period": "67285570",
+   "name": "宜芳(小小小號)",
+   "team": "四隊",
+   "score": 1110200,
+   "note": "回歸(卉均)"
+  },
+  {
+   "period": "67285570",
+   "name": "Samuel",
+   "team": "主隊",
+   "score": 1021372,
+   "note": "路人"
+  },
+  {
+   "period": "67285570",
+   "name": "LC",
+   "team": "主隊",
+   "score": 152103,
+   "note": "路人"
+  },
+  {
+   "period": "67285570",
+   "name": "宜芳(11本號)",
+   "team": "四隊",
+   "score": 1346527,
+   "note": "龍哥PLAY"
+  },
+  {
+   "period": "67285570",
+   "name": "仲毅",
+   "team": "主隊",
+   "score": 429521,
+   "note": "路人"
+  },
+  {
+   "period": "67285570",
+   "name": "小白",
+   "team": "主隊",
+   "score": 1466600,
+   "note": "V帳"
+  },
+  {
+   "period": "67285570",
+   "name": "文祥",
+   "team": "主隊",
+   "score": 1843802,
+   "note": "V帳"
+  },
+  {
+   "period": "67285570",
+   "name": "Bass",
+   "team": "四隊",
+   "score": 1301506,
+   "note": "路人"
+  },
+  {
+   "period": "67285570",
+   "name": "敖",
+   "team": "四隊",
+   "score": 1473971,
+   "note": ""
+  },
+  {
+   "period": "67285570",
+   "name": "世雄",
+   "team": "主隊",
+   "score": 1057892,
+   "note": "路人"
+  },
+  {
+   "period": "67285570",
+   "name": "寶(思寶)",
+   "team": "四隊",
+   "score": 2201032,
+   "note": "回歸(思寶)"
+  },
+  {
+   "period": "67285570",
+   "name": "FAFA",
+   "team": "主隊",
+   "score": 883206,
+   "note": ""
+  },
+  {
+   "period": "67285570",
+   "name": "世廷",
+   "team": "主隊",
+   "score": 1123843,
+   "note": "路人轉主隊"
+  },
+  {
+   "period": "67285570",
+   "name": "丁婷(小丁)",
+   "team": "四隊",
+   "score": 2300000,
+   "note": "回歸(小丁)"
+  },
+  {
+   "period": "67285570",
+   "name": "Xiaoting(楊小婷)",
+   "team": "主隊",
+   "score": 942000,
+   "note": "V帳"
+  },
+  {
+   "period": "67285570",
+   "name": "艾妮(筱青)",
+   "team": "四隊",
+   "score": 747891,
+   "note": "回歸(筱青)"
+  },
+  {
+   "period": "67285570",
+   "name": "Petrit",
+   "team": "主隊",
+   "score": 1817100,
+   "note": "路人(海藍前隊友)"
+  },
+  {
+   "period": "67285570",
+   "name": "多多(思寶)",
+   "team": "四隊",
+   "score": 1170000,
+   "note": "回歸(思寶)"
+  },
+  {
+   "period": "67285570",
+   "name": "張榮(張㨗榮)",
+   "team": "主隊",
+   "score": 1053052,
+   "note": "V帳"
+  },
+  {
+   "period": "67285570",
+   "name": "榮B",
+   "team": "主隊",
+   "score": 1120773,
+   "note": "主帳在主隊"
+  },
+  {
+   "period": "67285570",
+   "name": "子龍(Cheng)",
+   "team": "主隊",
+   "score": 367780,
+   "note": "把其他隊伍的帳號移到2隊 5/4二隊轉主隊"
+  },
+  {
+   "period": "67285570",
+   "name": "興哲",
+   "team": "主隊",
+   "score": 907581,
+   "note": "V帳"
+  },
+  {
+   "period": "67285570",
+   "name": "謝秀婷",
+   "team": "主隊",
+   "score": 884100,
+   "note": "V帳"
+  },
+  {
+   "period": "67285570",
+   "name": "威諺(傳勝)",
+   "team": "四隊",
+   "score": 1872302,
+   "note": "回歸(傳勝)"
+  },
+  {
+   "period": "67285570",
+   "name": "Palui",
+   "team": "主隊",
+   "score": 1504400,
+   "note": "V帳"
+  },
+  {
+   "period": "67285570",
+   "name": "林慶B",
+   "team": "四隊",
+   "score": 1810100,
+   "note": "回歸(芳芳)"
+  },
+  {
+   "period": "67285570",
+   "name": "志宏",
+   "team": "四隊",
+   "score": 643546,
+   "note": "ting朋友/志宏B"
+  },
+  {
+   "period": "67285570",
+   "name": "卉均",
+   "team": "主隊",
+   "score": 540824,
+   "note": ""
+  },
+  {
+   "period": "67285570",
+   "name": "DAN",
+   "team": "四隊",
+   "score": 358600,
+   "note": "路人"
+  },
+  {
+   "period": "67285570",
+   "name": "梓倫",
+   "team": "四隊",
+   "score": 562125,
+   "note": "勇智挨打"
+  },
+  {
+   "period": "67285570",
+   "name": "愷文(小蘇)",
+   "team": "主隊",
+   "score": 968763,
+   "note": "3/12轉主隊"
+  },
+  {
+   "period": "67285570",
+   "name": "向向",
+   "team": "主隊",
+   "score": 554500,
+   "note": ""
+  },
+  {
+   "period": "67285570",
+   "name": "孜璇A遊(張很大)",
+   "team": "四隊",
+   "score": 616100,
+   "note": ""
+  },
+  {
+   "period": "67285570",
+   "name": "湘湘",
+   "team": "主隊",
+   "score": 462406,
+   "note": ""
+  },
+  {
+   "period": "67285570",
+   "name": "八寶美食",
+   "team": "四隊",
+   "score": 350300,
+   "note": "社群(Ted)"
+  },
+  {
+   "period": "67285570",
+   "name": "Santa(Cheng)",
+   "team": "四隊",
+   "score": 1484400,
+   "note": "回歸(Cheng)"
+  },
+  {
+   "period": "67285570",
+   "name": "莉娜A遊(張很大)",
+   "team": "四隊",
+   "score": 561000,
+   "note": "社群B（張很大）"
+  },
+  {
+   "period": "67285570",
+   "name": "宥穎(Chen_1119)",
+   "team": "四隊",
+   "score": 556364,
+   "note": "慧琴女兒同學"
+  },
+  {
+   "period": "67285570",
+   "name": "AVA",
+   "team": "主隊",
+   "score": 737200,
+   "note": "路人"
+  },
+  {
+   "period": "67285570",
+   "name": "BI",
+   "team": "四隊",
+   "score": 485565,
+   "note": "榆介朋友社群荒"
+  },
+  {
+   "period": "67285570",
+   "name": "白瑛(小泡)",
+   "team": "四隊",
+   "score": 6800,
+   "note": "社群小泡 B遊"
+  },
+  {
+   "period": "67285570",
+   "name": "耀威B遊",
+   "team": "四隊",
+   "score": 182018,
+   "note": "耀威B"
+  },
+  {
+   "period": "67285570",
+   "name": "隆彬",
+   "team": "主隊",
+   "score": 977584,
+   "note": ""
+  },
+  {
+   "period": "67285570",
+   "name": "仲亨(蕭黑黑)",
+   "team": "四隊",
+   "score": 420015,
+   "note": "士勛朋友"
+  },
+  {
+   "period": "67285570",
+   "name": "裕翔",
+   "team": "四隊",
+   "score": 874400,
+   "note": "路人"
+  },
+  {
+   "period": "67285570",
+   "name": "Andres",
+   "team": "主隊",
+   "score": 779550,
+   "note": "路人"
+  },
+  {
+   "period": "67285570",
+   "name": "立安(Rogor)",
+   "team": "四隊",
+   "score": 227842,
+   "note": "澤靜朋友/我考慮能轉隊"
+  },
+  {
+   "period": "67285570",
+   "name": "Lisheng(台北大叔)",
+   "team": "四隊",
+   "score": 556662,
+   "note": ""
+  },
+  {
+   "period": "67285570",
+   "name": "Beshoy",
+   "team": "四隊",
+   "score": 389900,
+   "note": "路人"
+  },
+  {
+   "period": "67285570",
+   "name": "孜璇B遊(張很大)",
+   "team": "四隊",
+   "score": 366100,
+   "note": "社群B（張很大）"
+  },
+  {
+   "period": "67285570",
+   "name": "旺旺",
+   "team": "四隊",
+   "score": 677800,
+   "note": "回歸(Cheng)"
+  },
+  {
+   "period": "67285570",
+   "name": "娟娟",
+   "team": "主隊",
+   "score": 1011430,
+   "note": "V帳"
+  },
+  {
+   "period": "67285570",
+   "name": "Lucy",
+   "team": "主隊",
+   "score": 427200,
+   "note": "二隊轉主隊"
+  },
+  {
+   "period": "67285570",
+   "name": "沄湘B遊",
+   "team": "四隊",
+   "score": 314078,
+   "note": "社群隨心"
+  },
+  {
+   "period": "67285570",
+   "name": "勇智(明利)",
+   "team": "三隊",
+   "score": 1755680,
+   "note": "回歸(勇智)"
+  },
+  {
+   "period": "67285570",
+   "name": "萱(娟娟)",
+   "team": "三隊",
+   "score": 1790000,
+   "note": "回歸(娟娟)"
+  },
+  {
+   "period": "67285570",
    "name": "Five-lung(Cheng)",
    "team": "三隊",
    "score": 1699200,
+   "note": "回歸(Cheng)"
+  },
+  {
+   "period": "67285570",
+   "name": "Good(Cheng)",
+   "team": "三隊",
+   "score": 994600,
    "note": "回歸(Cheng)"
   },
   {
@@ -628,325 +1545,10 @@
   },
   {
    "period": "67285570",
-   "name": "泓毅",
-   "team": "二隊",
-   "score": 1680500,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "Joan",
-   "team": "主隊",
-   "score": 1207685,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "Jane Lee",
-   "team": "主隊",
-   "score": 973100,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "Thuy",
+   "name": "Hui Qin(慧琴小號)",
    "team": "三隊",
-   "score": 1666011,
-   "note": "路人"
-  },
-  {
-   "period": "67285570",
-   "name": "宜芳(小小小號)",
-   "team": "四隊",
-   "score": 1110200,
-   "note": "回歸(卉均)"
-  },
-  {
-   "period": "67285570",
-   "name": "榮焜(焜)",
-   "team": "二隊",
-   "score": 1612577,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "Thuy(二隊)",
-   "team": "二隊",
-   "score": 1573000,
-   "note": "三隊也有一個同名"
-  },
-  {
-   "period": "67285570",
-   "name": "Joy(Joan)",
-   "team": "主隊",
-   "score": 1293880,
-   "note": "主隊退轉二隊"
-  },
-  {
-   "period": "67285570",
-   "name": "FAFA",
-   "team": "主隊",
-   "score": 883206,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "Lin",
-   "team": "主隊",
-   "score": 794056,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "Kevin(夠麻吉)",
-   "team": "主隊",
-   "score": 1445800,
-   "note": "2026/6/4轉主隊"
-  },
-  {
-   "period": "67285570",
-   "name": "Wenxuan Li(xuannn)",
-   "team": "二隊",
-   "score": 1691500,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "Gigi",
-   "team": "主隊",
-   "score": 2178500,
-   "note": "二隊轉主隊(小丁老婆)"
-  },
-  {
-   "period": "67285570",
-   "name": "小考(小丁)",
-   "team": "二隊",
-   "score": 1300500,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "宜芳(11本號)",
-   "team": "四隊",
-   "score": 1346527,
-   "note": "龍哥PLAY"
-  },
-  {
-   "period": "67285570",
-   "name": "Bass",
-   "team": "四隊",
-   "score": 1301506,
-   "note": "路人"
-  },
-  {
-   "period": "67285570",
-   "name": "向向",
-   "team": "主隊",
-   "score": 554500,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "幼幼(向向)",
-   "team": "二隊",
-   "score": 784500,
-   "note": "V帳"
-  },
-  {
-   "period": "67285570",
-   "name": "寶(思寶)",
-   "team": "四隊",
-   "score": 2201032,
-   "note": "回歸(思寶)"
-  },
-  {
-   "period": "67285570",
-   "name": "佳慧(世廷)",
-   "team": "三隊",
-   "score": 1799559,
-   "note": "路人"
-  },
-  {
-   "period": "67285570",
-   "name": "博凱",
-   "team": "三隊",
-   "score": 1407077,
-   "note": "社群B遊1729179"
-  },
-  {
-   "period": "67285570",
-   "name": "卉均",
-   "team": "主隊",
-   "score": 540824,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "子龍(Cheng)",
-   "team": "主隊",
-   "score": 367780,
-   "note": "把其他隊伍的帳號移到2隊 5/4二隊轉主隊"
-  },
-  {
-   "period": "67285570",
-   "name": "Sakya",
-   "team": "二隊",
-   "score": 946100,
-   "note": "V帳"
-  },
-  {
-   "period": "67285570",
-   "name": "宜芳",
-   "team": "三隊",
-   "score": 756200,
-   "note": "V帳轉三隊"
-  },
-  {
-   "period": "67285570",
-   "name": "思寶(寶)",
-   "team": "二隊",
-   "score": 1341057,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "仲毅",
-   "team": "主隊",
-   "score": 429521,
-   "note": "路人"
-  },
-  {
-   "period": "67285570",
-   "name": "光偉",
-   "team": "二隊",
-   "score": 1519912,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "敖",
-   "team": "四隊",
-   "score": 1473971,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "AVA",
-   "team": "主隊",
-   "score": 737200,
-   "note": "路人"
-  },
-  {
-   "period": "67285570",
-   "name": "建興",
-   "team": "二隊",
-   "score": 835756,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "米娜(世廷)",
-   "team": "三隊",
-   "score": 1479229,
-   "note": "路人"
-  },
-  {
-   "period": "67285570",
-   "name": "Alina",
-   "team": "三隊",
-   "score": 1102683,
-   "note": "邪惡教會隊伍"
-  },
-  {
-   "period": "67285570",
-   "name": "艾妮(筱青)",
-   "team": "四隊",
-   "score": 747891,
-   "note": "回歸(筱青)"
-  },
-  {
-   "period": "67285570",
-   "name": "秋田(勇智)",
-   "team": "主隊",
-   "score": 1796461,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "俊男",
-   "team": "二隊",
-   "score": 863650,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "榮B",
-   "team": "主隊",
-   "score": 1120773,
-   "note": "主帳在主隊"
-  },
-  {
-   "period": "67285570",
-   "name": "Ganesh",
-   "team": "三隊",
-   "score": 749300,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "Andres",
-   "team": "主隊",
-   "score": 779550,
-   "note": "路人"
-  },
-  {
-   "period": "67285570",
-   "name": "乾媽(惠臻)",
-   "team": "主隊",
-   "score": 1516200,
-   "note": "V帳"
-  },
-  {
-   "period": "67285570",
-   "name": "Karem",
-   "team": "三隊",
-   "score": 1337800,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "Nina(柚子)",
-   "team": "二隊",
-   "score": 1056400,
-   "note": "轉二隊11/11"
-  },
-  {
-   "period": "67285570",
-   "name": "Lucy",
-   "team": "主隊",
-   "score": 427200,
-   "note": "二隊轉主隊"
-  },
-  {
-   "period": "67285570",
-   "name": "啟賢",
-   "team": "主隊",
-   "score": 1303000,
-   "note": "(康啟賢)"
-  },
-  {
-   "period": "67285570",
-   "name": "ABDOO",
-   "team": "三隊",
-   "score": 626303,
-   "note": "三隊Mona介紹"
-  },
-  {
-   "period": "67285570",
-   "name": "文祥",
-   "team": "主隊",
-   "score": 1843802,
-   "note": "V帳"
+   "score": 2126100,
+   "note": "回歸(慧琴)"
   },
   {
    "period": "67285570",
@@ -957,100 +1559,9 @@
   },
   {
    "period": "67285570",
-   "name": "Thinh",
-   "team": "三隊",
-   "score": 900250,
-   "note": "路人"
-  },
-  {
-   "period": "67285570",
-   "name": "世雄",
-   "team": "主隊",
-   "score": 1057892,
-   "note": "路人"
-  },
-  {
-   "period": "67285570",
-   "name": "Hoang",
-   "team": "三隊",
-   "score": 921916,
-   "note": "路人10/1移除 不同帳號入"
-  },
-  {
-   "period": "67285570",
-   "name": "真(碧真)",
-   "team": "二隊",
-   "score": 859006,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "張榮(張㨗榮)",
-   "team": "主隊",
-   "score": 1053052,
-   "note": "V帳"
-  },
-  {
-   "period": "67285570",
-   "name": "錦卿",
-   "team": "二隊",
-   "score": 510600,
-   "note": "V帳"
-  },
-  {
-   "period": "67285570",
-   "name": "Tz-Ling",
-   "team": "三隊",
-   "score": 777452,
-   "note": "社群5/17三盾鎖14天 7/5三盾"
-  },
-  {
-   "period": "67285570",
-   "name": "小丹",
-   "team": "二隊",
-   "score": 1058500,
-   "note": "路人"
-  },
-  {
-   "period": "67285570",
-   "name": "丁婷(小丁)",
+   "name": "Peter",
    "team": "四隊",
-   "score": 1471150,
-   "note": "回歸(小丁)"
-  },
-  {
-   "period": "67285570",
-   "name": "17號(志宏)",
-   "team": "三隊",
-   "score": 724935,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "小雅(ling)",
-   "team": "二隊",
-   "score": 828960,
-   "note": "Ya"
-  },
-  {
-   "period": "67285570",
-   "name": "Keo",
-   "team": "二隊",
-   "score": 700000,
-   "note": "路人"
-  },
-  {
-   "period": "67285570",
-   "name": "億凡",
-   "team": "二隊",
-   "score": 52800,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "DAN",
-   "team": "四隊",
-   "score": 358600,
+   "score": 260000,
    "note": "路人"
   },
   {
@@ -1062,472 +1573,10 @@
   },
   {
    "period": "67285570",
-   "name": "Wanchi",
-   "team": "主隊",
-   "score": 4154000,
-   "note": "V帳"
-  },
-  {
-   "period": "67285570",
-   "name": "James(國謙)",
-   "team": "二隊",
-   "score": 707090,
-   "note": "國謙買的普號"
-  },
-  {
-   "period": "67285570",
-   "name": "李振郁",
-   "team": "二隊",
-   "score": 860153,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "梓倫",
-   "team": "四隊",
-   "score": 562125,
-   "note": "勇智挨打"
-  },
-  {
-   "period": "67285570",
-   "name": "志宏",
-   "team": "四隊",
-   "score": 643546,
-   "note": "ting朋友/志宏B"
-  },
-  {
-   "period": "67285570",
-   "name": "一(思寶)",
-   "team": "三隊",
-   "score": 890002,
-   "note": "回歸(思寶)"
-  },
-  {
-   "period": "67285570",
-   "name": "Chi Feng(秉益)",
-   "team": "二隊",
-   "score": 712500,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "Quan",
-   "team": "三隊",
-   "score": 708013,
-   "note": "路人"
-  },
-  {
-   "period": "67285570",
-   "name": "Dennis",
-   "team": "二隊",
-   "score": 710690,
-   "note": "路人"
-  },
-  {
-   "period": "67285570",
-   "name": "Joan(三隊)",
-   "team": "二隊",
-   "score": 574300,
-   "note": "二隊Summer介紹"
-  },
-  {
-   "period": "67285570",
-   "name": "小白",
-   "team": "主隊",
-   "score": 1466600,
-   "note": "V帳"
-  },
-  {
-   "period": "67285570",
-   "name": "筱青",
-   "team": "二隊",
-   "score": 700880,
-   "note": "陳筱青(筱青)"
-  },
-  {
-   "period": "67285570",
-   "name": "八寶美食",
-   "team": "四隊",
-   "score": 350300,
-   "note": "社群(Ted)"
-  },
-  {
-   "period": "67285570",
-   "name": "莉娜A遊(張很大)",
-   "team": "四隊",
-   "score": 561000,
-   "note": "社群B（張很大）"
-  },
-  {
-   "period": "67285570",
-   "name": "孜璇A遊(張很大)",
-   "team": "四隊",
-   "score": 616100,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "多多(思寶)",
-   "team": "四隊",
-   "score": 1170000,
-   "note": "回歸(思寶)"
-  },
-  {
-   "period": "67285570",
-   "name": "Petrit",
-   "team": "主隊",
-   "score": 1817100,
-   "note": "路人(海藍前隊友)"
-  },
-  {
-   "period": "67285570",
-   "name": "Linh(向向)",
-   "team": "三隊",
-   "score": 374400,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "芳期(小丁)",
-   "team": "三隊",
-   "score": 1116000,
-   "note": "回歸(小丁)"
-  },
-  {
-   "period": "67285570",
-   "name": "旺旺",
-   "team": "四隊",
-   "score": 677800,
-   "note": "回歸(Cheng)"
-  },
-  {
-   "period": "67285570",
-   "name": "戴文財",
-   "team": "二隊",
-   "score": 670112,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "Samuel",
-   "team": "主隊",
-   "score": 1021372,
-   "note": "路人"
-  },
-  {
-   "period": "67285570",
-   "name": "裕翔",
-   "team": "四隊",
-   "score": 874400,
-   "note": "路人"
-  },
-  {
-   "period": "67285570",
-   "name": "宥穎(Chen_1119)",
-   "team": "四隊",
-   "score": 556364,
-   "note": "慧琴女兒同學"
-  },
-  {
-   "period": "67285570",
-   "name": "麗君(曾麗君)",
-   "team": "二隊",
-   "score": 385350,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "招賢",
-   "team": "二隊",
-   "score": 438119,
-   "note": "錦卿的朋友"
-  },
-  {
-   "period": "67285570",
-   "name": "Lilian(Tata bear)",
-   "team": "三隊",
-   "score": 561510,
-   "note": "5/28轉三隊"
-  },
-  {
-   "period": "67285570",
-   "name": "秉煊",
-   "team": "二隊",
-   "score": 635505,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "愷文(小蘇)",
-   "team": "主隊",
-   "score": 968763,
-   "note": "3/12轉主隊"
-  },
-  {
-   "period": "67285570",
-   "name": "咖豪",
-   "team": "二隊",
-   "score": 432160,
-   "note": "路人"
-  },
-  {
-   "period": "67285570",
-   "name": "仲亨(蕭黑黑)",
-   "team": "四隊",
-   "score": 420015,
-   "note": "士勛朋友"
-  },
-  {
-   "period": "67285570",
-   "name": "BI",
-   "team": "四隊",
-   "score": 485565,
-   "note": "榆介朋友社群荒"
-  },
-  {
-   "period": "67285570",
-   "name": "Sandy",
-   "team": "三隊",
-   "score": 559806,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "Palui",
-   "team": "主隊",
-   "score": 1504400,
-   "note": "V帳"
-  },
-  {
-   "period": "67285570",
-   "name": "謝秀婷",
-   "team": "主隊",
-   "score": 884100,
-   "note": "V帳"
-  },
-  {
-   "period": "67285570",
-   "name": "隆彬",
-   "team": "主隊",
-   "score": 977584,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "榆介",
-   "team": "三隊",
-   "score": 474800,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "孜璇B遊(張很大)",
-   "team": "四隊",
-   "score": 366100,
-   "note": "社群B（張很大）"
-  },
-  {
-   "period": "67285570",
-   "name": "娟娟",
-   "team": "主隊",
-   "score": 1011430,
-   "note": "V帳"
-  },
-  {
-   "period": "67285570",
-   "name": "芬英",
-   "team": "二隊",
-   "score": 298586,
-   "note": "錦卿的朋友"
-  },
-  {
-   "period": "67285570",
-   "name": "Angel",
-   "team": "二隊",
-   "score": 414222,
-   "note": "二隊芬英朋友"
-  },
-  {
-   "period": "67285570",
-   "name": "Beshoy",
-   "team": "四隊",
-   "score": 389900,
-   "note": "路人"
-  },
-  {
-   "period": "67285570",
-   "name": "珮綺(秉益)",
-   "team": "二隊",
-   "score": 402506,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "林慶B",
-   "team": "四隊",
-   "score": 842000,
-   "note": "回歸(芳芳)"
-  },
-  {
-   "period": "67285570",
-   "name": "源平",
-   "team": "二隊",
-   "score": 438685,
-   "note": "路人"
-  },
-  {
-   "period": "67285570",
-   "name": "沄湘B遊",
-   "team": "四隊",
-   "score": 314078,
-   "note": "社群隨心"
-  },
-  {
-   "period": "67285570",
-   "name": "白瑛(小泡)",
-   "team": "四隊",
-   "score": 6800,
-   "note": "社群小泡 B遊"
-  },
-  {
-   "period": "67285570",
-   "name": "立安(Rogor)",
-   "team": "四隊",
-   "score": 227842,
-   "note": "澤靜朋友/我考慮能轉隊"
-  },
-  {
-   "period": "67285570",
-   "name": "Fang(芳芳)",
-   "team": "三隊",
-   "score": 817450,
-   "note": "回歸(芳芳)"
-  },
-  {
-   "period": "67285570",
-   "name": "小梅",
-   "team": "三隊",
-   "score": 362310,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "Lisheng(台北大叔)",
-   "team": "四隊",
-   "score": 556662,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "妤(IVAN)",
-   "team": "二隊",
-   "score": 482808,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "繼強(廖繼強)",
-   "team": "主隊",
-   "score": 414930,
-   "note": "二隊成員暫時轉主隊 6/18轉2隊"
-  },
-  {
-   "period": "67285570",
-   "name": "威諺(傳勝)",
-   "team": "四隊",
-   "score": 756000,
-   "note": "回歸(傳勝)"
-  },
-  {
-   "period": "67285570",
-   "name": "Han(越南)",
-   "team": "三隊",
-   "score": 329600,
-   "note": "路人"
-  },
-  {
-   "period": "67285570",
-   "name": "Phong",
-   "team": "三隊",
-   "score": 594198,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "芬芳",
-   "team": "二隊",
-   "score": 367600,
-   "note": "二隊芬英朋友"
-  },
-  {
-   "period": "67285570",
-   "name": "Duncan",
-   "team": "三隊",
-   "score": 212420,
-   "note": "路人"
-  },
-  {
-   "period": "67285570",
-   "name": "惠英(白色帽子)",
-   "team": "三隊",
-   "score": 390450,
-   "note": "路人"
-  },
-  {
-   "period": "67285570",
-   "name": "Santa(Cheng)",
-   "team": "四隊",
-   "score": 660800,
-   "note": "回歸(Cheng)"
-  },
-  {
-   "period": "67285570",
-   "name": "Duc",
-   "team": "三隊",
-   "score": 353500,
-   "note": "路人"
-  },
-  {
-   "period": "67285570",
-   "name": "貴英(ㄚ頭)",
-   "team": "二隊",
-   "score": 211650,
-   "note": ""
-  },
-  {
-   "period": "67285570",
-   "name": "錢來(莊錢來)",
-   "team": "二隊",
-   "score": 389006,
-   "note": ""
-  },
-  {
-   "period": "67285570",
    "name": "子晴",
    "team": "四隊",
    "score": 180800,
    "note": "娟朋友 當初3轉4"
-  },
-  {
-   "period": "67285570",
-   "name": "Yan Liang",
-   "team": "三隊",
-   "score": 277000,
-   "note": "路人有入隊伍群"
-  },
-  {
-   "period": "67285570",
-   "name": "Peter",
-   "team": "四隊",
-   "score": 260000,
-   "note": "路人"
-  },
-  {
-   "period": "67285570",
-   "name": "郭珮玉",
-   "team": "三隊",
-   "score": 283000,
-   "note": ""
   },
   {
    "period": "67285570",
@@ -1538,38 +1587,24 @@
   },
   {
    "period": "67285570",
+   "name": "易達",
+   "team": "四隊",
+   "score": 675750,
+   "note": "陳述社群貓頭鷹"
+  },
+  {
+   "period": "67285570",
+   "name": "一(思寶)",
+   "team": "三隊",
+   "score": 890002,
+   "note": "回歸(思寶)"
+  },
+  {
+   "period": "67285570",
    "name": "婉瑜B",
    "team": "四隊",
    "score": 149200,
    "note": "婉瑜B"
-  },
-  {
-   "period": "67285570",
-   "name": "進隆",
-   "team": "二隊",
-   "score": 461500,
-   "note": "路人"
-  },
-  {
-   "period": "67285570",
-   "name": "MIRIAN",
-   "team": "三隊",
-   "score": 335410,
-   "note": "路人"
-  },
-  {
-   "period": "67285570",
-   "name": "雅婷",
-   "team": "二隊",
-   "score": 433500,
-   "note": "V帳"
-  },
-  {
-   "period": "67285570",
-   "name": "湘湘",
-   "team": "主隊",
-   "score": 462406,
-   "note": ""
   },
   {
    "period": "67285570",
@@ -1580,31 +1615,17 @@
   },
   {
    "period": "67285570",
-   "name": "耀威B遊",
-   "team": "四隊",
-   "score": 182018,
-   "note": "耀威B"
-  },
-  {
-   "period": "67285570",
-   "name": "NGHIA",
-   "team": "三隊",
-   "score": 240585,
-   "note": "三隊Thuy介紹"
+   "name": "Jane(Mandy Huang)",
+   "team": "二隊",
+   "score": 665076,
+   "note": "回歸(Mandy)"
   },
   {
    "period": "67285570",
    "name": "義文",
    "team": "四隊",
-   "score": 197100,
+   "score": 270600,
    "note": "Xin WU弟弟"
-  },
-  {
-   "period": "67285570",
-   "name": "易達",
-   "team": "四隊",
-   "score": 170700,
-   "note": "陳述社群貓頭鷹"
   },
   {
    "period": "67285570",
@@ -1615,10 +1636,10 @@
   },
   {
    "period": "67285570",
-   "name": "佳佳",
-   "team": "二隊",
-   "score": 4900,
-   "note": "V帳"
+   "name": "語萱(芳芳)",
+   "team": "四隊",
+   "score": 130160,
+   "note": "回歸(芳芳)"
   },
   {
    "period": "215879922",
