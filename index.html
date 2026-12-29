@@ -1973,7 +1973,7 @@
                 <div class="card-head">
                     <div>
                         <h2 class="card-title">成員排行</h2>
-                        <p class="card-sub">依目前篩選計算，搜尋時保留原本名次。點欄位標題排序，點任一列切換個人走勢。</p>
+                        <p class="card-sub">只列出還在隊伍的成員，已離隊的人用搜尋可以找到；名次以全部成員計算。點欄位標題排序，點任一列切換個人走勢。</p>
                     </div>
                     <div class="table-tools">
                         <label class="field-search">
@@ -2050,6 +2050,7 @@
         const TEAM_COLOR = { 主隊: "#2563eb", 二隊: "#16a34a", 三隊: "#f97316", 四隊: "#7c3aed", 未標註: "#9ca3af" };
         const MEDALS = ["🥇", "🥈", "🥉"];
         const BAR_PERIODS = 8;
+        const FULL_PERIOD_RATIO = 0.8;  // 最新一期人數不到前一期的這個比例，視為分數還沒登完
         const RELOAD_AFTER = 30 * 60 * 1000;  // 切回畫面時，距離上次讀取超過這個時間就重抓
 
         const COLORS = {
@@ -2067,6 +2068,7 @@
         let periods = [];
         let periodByKey = new Map();
         let rawRows = [];
+        let activeNames = new Set();  // 還在隊伍的成員，見 findActiveNames
         let selectedMember = "";
         let sortState = { key: "rank", dir: "asc" };
         let trendChart = null;
@@ -2183,6 +2185,10 @@
             return `<span class="tag ${TEAM_CLASS[team] || ""}">${escapeHtml(team)}</span>`;
         }
 
+        function leftTag(member) {
+            return member.isActive ? "" : `<span class="tag">已離隊</span>`;
+        }
+
         function deltaBadge(current, previous) {
             if (!Number.isFinite(previous) || previous <= 0) return "";
 
@@ -2252,6 +2258,8 @@
                         note: normalizeText(r.note)
                     }));
 
+                activeNames = findActiveNames(rawRows);
+
                 renderFilterOptions();
 
                 if (!urlStateApplied) {
@@ -2302,7 +2310,7 @@
             if (keyword) params.set("q", keyword);
             if (els.periodFilter.value !== "all") params.set("period", els.periodFilter.value);
             if (els.teamFilter.value !== "all") params.set("team", els.teamFilter.value);
-            if (selectedMember && selectedMember !== currentMembers[0]?.name) params.set("member", selectedMember);
+            if (selectedMember && selectedMember !== getDefaultMemberName(currentMembers)) params.set("member", selectedMember);
             if (sortState.key !== "rank") params.set("sort", `${sortState.key}:${sortState.dir}`);
 
             // 手機版記住目前分頁；有 member 時預設會開個人分頁，所以總覽也要寫出來
@@ -2345,6 +2353,41 @@
             return `${m}/${d}`;
         }
 
+        // 備註寫了退隊 / 離隊 / 淘汰，而且後面沒有再寫入隊或回歸（例如「5/3退隊 5/11入隊」算還在隊）
+        function isLeavingNote(note) {
+            const lastLeave = [...note.matchAll(/退隊|離隊|離開|退遊|淘汰|自行退|[自已先假\d]退/g)].at(-1);
+
+            return Boolean(lastLeave) && !/入|回歸/.test(note.slice(lastLeave.index));
+        }
+
+        // 還在隊伍的成員 = 最新一期有分數，且備註沒有寫退隊的人
+        // 新的一期剛開始、分數還沒登完時，連前一期一起算，避免還沒登分的人先消失
+        function findActiveNames(rows) {
+            const rowsByPeriod = periods
+                .map(p => rows.filter(r => r.period === p.key))
+                .filter(list => list.length);
+            const latest = rowsByPeriod.at(-1) || [];
+            const previous = rowsByPeriod.at(-2) || [];
+
+            const latestNames = new Set(latest.map(r => r.name));
+            const isIncomplete = latestNames.size < new Set(previous.map(r => r.name)).size * FULL_PERIOD_RATIO;
+            const candidates = isIncomplete
+                ? [...latest, ...previous.filter(r => !latestNames.has(r.name))]
+                : latest;
+
+            return new Set(candidates.filter(r => !isLeavingNote(r.note)).map(r => r.name));
+        }
+
+        // 沒有搜尋時只列出還在隊伍的成員；用上方搜尋時，離隊的人也列出來
+        function getListedMembers(members) {
+            return normalizeText(els.searchInput.value) ? members : members.filter(m => m.isActive);
+        }
+
+        // 沒有指定成員時，個人走勢預設顯示列表的第一位
+        function getDefaultMemberName(members) {
+            return (getListedMembers(members)[0] || members[0])?.name || "";
+        }
+
         function aggregateMembers(rows) {
             const map = new Map();
 
@@ -2376,6 +2419,7 @@
                 .map((item, index) => ({
                     ...item,
                     rank: index + 1,
+                    isActive: activeNames.has(item.name),
                     avg: item.count ? item.total / item.count : 0,
                     min: item.min === Infinity ? 0 : item.min,
                     teams: TEAM_ORDER.filter(t => item.teams.includes(t))
@@ -2485,7 +2529,7 @@
 
         function comboMatches(query) {
             const q = normalizeText(query).toLowerCase();
-            if (!q) return currentMembers;
+            if (!q) return getListedMembers(currentMembers);
 
             // 開頭符合的排前面，其餘依名次
             return currentMembers
@@ -2506,6 +2550,7 @@
                         aria-selected="${m.name === selectedMember}">
                         <span class="rank-mini">#${m.rank}</span>
                         <span class="name">${escapeHtml(m.name)}</span>
+                        ${leftTag(m)}
                         <span class="pts">${formatCompact(m.total)}</span>
                     </li>
                 `).join("") + (matches.length > LIMIT
@@ -2610,14 +2655,21 @@
             );
         }
 
+        // 排行表格要顯示的成員；排行搜尋會找全部成員（包含已離隊），名次維持在全部成員中的名次
+        function getRankingMembers(members) {
+            const keyword = rankKeyword();
+
+            return keyword ? members.filter(m => m.name.toLowerCase().includes(keyword)) : getListedMembers(members);
+        }
+
         function renderFilterActions(members) {
             els.clearFiltersBtn.hidden = !hasActiveFilters();
-            const keyword = rankKeyword();
-            const shown = keyword ? members.filter(m => m.name.toLowerCase().includes(keyword)).length : members.length;
+            const shown = getRankingMembers(members).length;
 
             els.resultCount.textContent = !rawRows.length ? ""
-                : keyword ? `${formatNumber(shown)} / ${formatNumber(members.length)} 位`
-                : `${formatNumber(members.length)} 位成員`;
+                : rankKeyword() ? `${formatNumber(shown)} / ${formatNumber(members.length)} 位`
+                : normalizeText(els.searchInput.value) ? `${formatNumber(shown)} 位成員`
+                : `${formatNumber(shown)} 位在隊成員`;
         }
 
         function renderSortIndicators() {
@@ -2638,9 +2690,7 @@
         function renderTable(allMembers) {
             renderSortIndicators();
 
-            // 排行搜尋只篩表格列，名次維持在全部成員中的名次
-            const keyword = rankKeyword();
-            const members = keyword ? allMembers.filter(m => m.name.toLowerCase().includes(keyword)) : allMembers;
+            const members = getRankingMembers(allMembers);
 
             if (!members.length) {
                 els.memberTableBody.innerHTML = `
@@ -2663,7 +2713,7 @@
                         <span>${member.rank <= 3 ? `<span aria-hidden="true">${MEDALS[member.rank - 1]}</span> ` : "#"}${member.rank}</span>
                     </td>
                     <td data-label="成員">
-                        <span class="member"><span class="avatar" aria-hidden="true">${escapeHtml([...member.name][0] || "?")}</span>${escapeHtml(member.name)}</span>
+                        <span class="member"><span class="avatar" aria-hidden="true">${escapeHtml([...member.name][0] || "?")}</span>${escapeHtml(member.name)}${leftTag(member)}</span>
                     </td>
                     <td data-label="隊伍"><span>${member.teams.map(teamTag).join("") || "-"}</span></td>
                     <td data-label="總分" class="num score">${formatNumber(member.total)}</td>
@@ -2970,7 +3020,7 @@
             const members = aggregateMembers(rows);
 
             if (!members.some(m => m.name === selectedMember)) {
-                selectedMember = members[0]?.name || "";
+                selectedMember = getDefaultMemberName(members);
             }
 
             renderTeamNav();
