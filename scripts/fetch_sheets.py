@@ -45,6 +45,10 @@ BANNED_NAMES = {"主隊", "二隊", "三隊", "四隊", "總分", "合計", "小
 TEAM_ORDER = ["主隊", "二隊", "三隊", "四隊"]
 UNKNOWN_TEAM = "未標註"
 
+SUBTOTAL_KEYWORD = "小計"
+RECENT_SEGMENTS = 2  # 最近幾段小計都沒有分數，就視為這一期中途離開
+FILLED_RATIO = 0.5   # 隊上至少這個比例的人有分數，這一段才算已經登分
+
 
 # ==========================================================
 # 基本工具
@@ -229,8 +233,28 @@ def unique_headers(row):
     return result
 
 
+def mark_inactive(records, segments):
+    """
+    期中離開的人仍有期初的分數，但之後的小計都是 0。
+    同隊最近 RECENT_SEGMENTS 段已登分的小計都沒有分數的人，加上 inactive 標記。
+
+    segments 與 records 一一對應，是每個人各段小計的分數。
+    """
+    filled_by_team = {}
+    for team in {r["team"] for r in records}:
+        rows = [s for r, s in zip(records, segments) if r["team"] == team]
+        filled = [i for i, column in enumerate(zip(*rows)) if sum(v > 0 for v in column) >= len(rows) * FILLED_RATIO]
+        filled_by_team[team] = filled[-RECENT_SEGMENTS:]
+
+    def is_inactive(record, scores):
+        recent = filled_by_team[record["team"]]
+        return len(recent) == RECENT_SEGMENTS and not any(scores[i] for i in recent)
+
+    return [{**r, "inactive": True} if is_inactive(r, s) else r for r, s in zip(records, segments)]
+
+
 def parse_sheet(sheet_name: str, values):
-    """把一個分頁的原始 values（二維陣列）轉成 [{name, team, score, note}, ...]。"""
+    """把一個分頁的原始 values（二維陣列）轉成 [{name, team, score, note}, ...]，期中離開的人多一個 inactive。"""
     if not values:
         return []
 
@@ -249,8 +273,14 @@ def parse_sheet(sheet_name: str, values):
     team_h = find_header(headers, TEAM_KEYWORDS)
     note_h = find_header(headers, NOTE_KEYWORDS)
     score_h = find_header(headers, SCORE_KEYWORDS)
+    subtotal_hs = [h for h in headers if SUBTOTAL_KEYWORD in h]
+
+    # 只找到「小計」代表總分欄沒有標題：小計是各段分數，不能當總分
+    if score_h in subtotal_hs:
+        score_h = trailing_h
 
     records = []
+    segments = []
 
     for raw in values[header_index + 1:]:
         row = {h: text(raw[i]) if i < len(raw) else "" for i, h in enumerate(headers)}
@@ -288,8 +318,9 @@ def parse_sheet(sheet_name: str, values):
             "score": score,
             "note": note,
         })
+        segments.append([parse_score(row[h]) for h in subtotal_hs])
 
-    return records
+    return mark_inactive(records, segments)
 
 
 # ==========================================================

@@ -1973,7 +1973,7 @@
                 <div class="card-head">
                     <div>
                         <h2 class="card-title">成員排行</h2>
-                        <p class="card-sub">只列出還在隊伍的成員，已離隊的人用搜尋可以找到；名次以全部成員計算。點欄位標題排序，點任一列切換個人走勢。</p>
+                        <p class="card-sub">只列出還在隊伍的成員，已離隊的人用搜尋可以找到，但不排名次。點欄位標題排序，點任一列切換個人走勢。</p>
                     </div>
                     <div class="table-tools">
                         <label class="field-search">
@@ -2255,7 +2255,8 @@
                         name: normalizeText(r.name),
                         team: normalizeText(r.team) || "未標註",
                         score: Number(r.score) || 0,
-                        note: normalizeText(r.note)
+                        note: normalizeText(r.note),
+                        inactive: Boolean(r.inactive)
                     }));
 
                 activeNames = findActiveNames(rawRows);
@@ -2360,7 +2361,7 @@
             return Boolean(lastLeave) && !/入|回歸/.test(note.slice(lastLeave.index));
         }
 
-        // 還在隊伍的成員 = 最新一期有分數，且備註沒有寫退隊的人
+        // 還在隊伍的成員 = 最新一期有分數、不是期中離開（inactive，由 fetch_sheets.py 標記），且備註沒有寫退隊的人
         // 新的一期剛開始、分數還沒登完時，連前一期一起算，避免還沒登分的人先消失
         function findActiveNames(rows) {
             const rowsByPeriod = periods
@@ -2375,7 +2376,7 @@
                 ? [...latest, ...previous.filter(r => !latestNames.has(r.name))]
                 : latest;
 
-            return new Set(candidates.filter(r => !isLeavingNote(r.note)).map(r => r.name));
+            return new Set(candidates.filter(r => !r.inactive && !isLeavingNote(r.note)).map(r => r.name));
         }
 
         // 沒有搜尋時只列出還在隊伍的成員；用上方搜尋時，離隊的人也列出來
@@ -2414,11 +2415,14 @@
                 item.count += 1;
             });
 
+            // 名次只排還在隊伍的成員，已離隊的人是 null
+            let activeCount = 0;
+
             return [...map.values()]
                 .sort((a, b) => b.total - a.total)
-                .map((item, index) => ({
+                .map(item => ({
                     ...item,
-                    rank: index + 1,
+                    rank: activeNames.has(item.name) ? ++activeCount : null,
                     isActive: activeNames.has(item.name),
                     avg: item.count ? item.total / item.count : 0,
                     min: item.min === Infinity ? 0 : item.min,
@@ -2428,16 +2432,29 @@
                 }));
         }
 
+        // 沒有名次的人（已離隊）不管升冪降冪都排在最後，彼此依總分排
+        function compareRank(a, b, sign = 1) {
+            if (a.rank && b.rank) return (a.rank - b.rank) * sign;
+            if (a.rank || b.rank) return a.rank ? -1 : 1;
+            return b.total - a.total;
+        }
+
+        function rankLabel(member) {
+            return member.rank ? `#${member.rank}` : "—";
+        }
+
         function sortMembers(members) {
             const { key, dir } = sortState;
             const sign = dir === "asc" ? 1 : -1;
+
+            if (key === "rank") return [...members].sort((a, b) => compareRank(a, b, sign));
 
             return [...members].sort((a, b) => {
                 const diff = key === "name"
                     ? a.name.localeCompare(b.name, "zh-Hant")
                     : a[key] - b[key];
 
-                return diff * sign || a.rank - b.rank;
+                return diff * sign || compareRank(a, b);
             });
         }
 
@@ -2534,7 +2551,7 @@
             // 開頭符合的排前面，其餘依名次
             return currentMembers
                 .filter(m => m.name.toLowerCase().includes(q))
-                .sort((a, b) => b.name.toLowerCase().startsWith(q) - a.name.toLowerCase().startsWith(q) || a.rank - b.rank);
+                .sort((a, b) => b.name.toLowerCase().startsWith(q) - a.name.toLowerCase().startsWith(q) || compareRank(a, b));
         }
 
         function openCombo(query = "") {
@@ -2548,7 +2565,7 @@
                 ? comboOptions.map((m, i) => `
                     <li id="memberOpt${i}" class="combo-option" role="option" data-index="${i}"
                         aria-selected="${m.name === selectedMember}">
-                        <span class="rank-mini">#${m.rank}</span>
+                        <span class="rank-mini">${rankLabel(m)}</span>
                         <span class="name">${escapeHtml(m.name)}</span>
                         ${leftTag(m)}
                         <span class="pts">${formatCompact(m.total)}</span>
@@ -2655,7 +2672,7 @@
             );
         }
 
-        // 排行表格要顯示的成員；排行搜尋會找全部成員（包含已離隊），名次維持在全部成員中的名次
+        // 排行表格要顯示的成員；排行搜尋會找全部成員（包含已離隊），名次維持在隊成員中的名次
         function getRankingMembers(members) {
             const keyword = rankKeyword();
 
@@ -2710,7 +2727,7 @@
                     class="${member.name === selectedMember ? "is-selected" : ""}"
                     aria-selected="${member.name === selectedMember}">
                     <td data-label="排名" class="rank">
-                        <span>${member.rank <= 3 ? `<span aria-hidden="true">${MEDALS[member.rank - 1]}</span> ` : "#"}${member.rank}</span>
+                        <span>${member.rank && member.rank <= 3 ? `<span aria-hidden="true">${MEDALS[member.rank - 1]}</span> ${member.rank}` : rankLabel(member)}</span>
                     </td>
                     <td data-label="成員">
                         <span class="member"><span class="avatar" aria-hidden="true">${escapeHtml([...member.name][0] || "?")}</span>${escapeHtml(member.name)}${leftTag(member)}</span>
@@ -2755,7 +2772,7 @@
             const n = trend.scores.length;
 
             els.chartTitle.textContent = "個人分數走勢";
-            els.chartSubtitle.textContent = `${member.teams.join("、") || "未標註"}・第 ${member.rank} 名・虛線為${avgLabel}`;
+            els.chartSubtitle.textContent = `${member.teams.join("、") || "未標註"}・${member.rank ? `第 ${member.rank} 名` : "已離隊"}・虛線為${avgLabel}`;
             els.trendName.textContent = member.name;
             els.memberTotal.textContent = formatNumber(member.total);
 
