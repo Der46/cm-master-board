@@ -991,6 +991,252 @@
         }
 
         /* ==========================================================
+   成員管理
+   ========================================================== */
+        .manage {
+            margin-bottom: 16px;
+        }
+
+        .manage .card-head {
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .segmented {
+            display: flex;
+            gap: 4px;
+            padding: 4px;
+            border-radius: 12px;
+            background: var(--gray-soft);
+        }
+
+        .segmented button {
+            flex: 1 1 auto;
+            min-height: 34px;
+            padding: 0 14px;
+            border: 0;
+            border-radius: 9px;
+            background: none;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .segmented button[aria-selected="true"] {
+            background: var(--card);
+            color: var(--primary);
+            box-shadow: 0 1px 3px rgba(16, 24, 40, 0.12);
+        }
+
+        .manage-body {
+            padding: 16px 20px 20px;
+        }
+
+        .manage-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            align-items: start;
+            gap: 16px;
+        }
+
+        .people {
+            min-width: 0;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .people-head {
+            padding: 12px 14px;
+            border-top: 3px solid var(--accent);
+            background: #fafbfc;
+        }
+
+        .people-head h3 {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .people-head p,
+        .manage-note {
+            margin: 4px 0 0;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .people ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .people li {
+            border-top: 1px solid var(--border);
+        }
+
+        .person {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            min-height: 52px;
+            padding: 9px 14px;
+            border: 0;
+            background: none;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .person:hover,
+        .people-more:hover {
+            background: #fafbfc;
+        }
+
+        :is(.person, .people-more):focus-visible {
+            outline-offset: -2px;
+        }
+
+        .person-name {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2px 6px;
+            color: var(--text);
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .person-name .tag {
+            margin: 0;
+            padding: 2px 8px;
+            font-size: 11px;
+        }
+
+        .person-detail {
+            display: block;
+            margin-top: 2px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.45;
+            overflow-wrap: anywhere;
+        }
+
+        .person-score {
+            font-weight: 600;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .people-empty {
+            padding: 18px 14px;
+            color: var(--muted);
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .people-more {
+            width: 100%;
+            min-height: 44px;
+            border: 0;
+            border-top: 1px solid var(--border);
+            background: none;
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .team-caps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .team-cap {
+            min-width: 0;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .team-cap-name {
+            display: flex;
+            align-items: center;
+            color: var(--text-2);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .team-cap-name .team-dot {
+            margin: 0 7px 0 0;
+        }
+
+        .team-cap-value {
+            margin-top: 6px;
+            font-size: 20px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .team-cap-value small {
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .team-cap-gap {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .team-cap-gap.is-open {
+            color: #c2410c;
+        }
+
+        .manage-note {
+            margin: 0 0 14px;
+        }
+
+        .history {
+            margin-top: 16px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .history-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1.8fr) repeat(4, minmax(0, 1fr));
+            gap: 6px;
+            padding: 10px 14px;
+            border-top: 1px solid var(--border);
+            font-size: 13px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .history-row:first-child {
+            border-top: 0;
+            background: #fafbfc;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .history-row > :not(:first-child) {
+            text-align: right;
+        }
+
+        /* ==========================================================
    Toast / Back to top
    ========================================================== */
         .toast {
@@ -1210,6 +1456,10 @@
             .member-text {
                 max-width: 112px;
             }
+
+            .manage-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
         }
 
         @media (max-width: 960px) {
@@ -1311,8 +1561,8 @@
                 display: grid;
             }
 
-            /* 排行分頁有自己的搜尋框 */
-            body[data-view="ranking"] .topbar .search-open-btn,
+            /* 排行分頁有自己的搜尋框；管理分頁的名單不受搜尋影響 */
+            body:is([data-view="ranking"], [data-view="manage"]) .topbar .search-open-btn,
             .search,
             .search kbd {
                 display: none;
@@ -1404,9 +1654,10 @@
             }
 
             /* 分頁切換 */
-            body[data-view="overview"] :is(#trendCard, #gaugeCard, #rankingCard),
-            body[data-view="ranking"] :is(.kpis, .layout),
-            body[data-view="person"] :is(.kpis, #periodCard, #rankingCard) {
+            body[data-view="overview"] :is(#manageCard, #trendCard, #gaugeCard, #rankingCard),
+            body[data-view="manage"] :is(.kpis, .layout, #rankingCard),
+            body[data-view="ranking"] :is(.kpis, #manageCard, .layout),
+            body[data-view="person"] :is(.kpis, #manageCard, #periodCard, #rankingCard) {
                 display: none;
             }
 
@@ -1418,6 +1669,48 @@
 
             #rankingCard {
                 margin-top: 12px;
+            }
+
+            .manage {
+                margin: 12px 0 0;
+            }
+
+            .manage .card-head {
+                padding: 14px 12px 0;
+            }
+
+            /* 標題列已經有「成員管理」 */
+            .manage .card-title {
+                display: none;
+            }
+
+            .manage .card-sub {
+                margin: 0;
+            }
+
+            .manage-body {
+                padding: 12px;
+            }
+
+            .segmented {
+                width: 100%;
+            }
+
+            .segmented button {
+                min-height: 44px;
+                padding: 0 4px;
+            }
+
+            .person {
+                min-height: 56px;
+            }
+
+            .person-name {
+                font-size: 15px;
+            }
+
+            .history-row {
+                padding: 11px 10px;
             }
 
             .side-stack {
@@ -1872,6 +2165,7 @@
 
         <nav class="nav">
             <a class="nav-item is-active" href="#top" data-nav><svg class="icon"><use href="#i-dashboard" /></svg>總覽</a>
+            <a class="nav-item" href="#manageCard" data-nav><svg class="icon"><use href="#i-users" /></svg>成員管理</a>
             <a class="nav-item" href="#trendCard" data-nav><svg class="icon"><use href="#i-trend" /></svg>個人走勢</a>
             <a class="nav-item" href="#periodCard" data-nav><svg class="icon"><use href="#i-bars" /></svg>各期總分</a>
             <a class="nav-item" href="#rankingCard" data-nav><svg class="icon"><use href="#i-award" /></svg>成員排行</a>
@@ -1962,6 +2256,21 @@
                     <div class="kpi-value-row"><span id="statPeriods" class="kpi-value">0</span></div>
                     <div id="statPeriodsHint" class="kpi-hint">-</div>
                 </article>
+            </section>
+
+            <section id="manageCard" class="card manage">
+                <div class="card-head">
+                    <div>
+                        <h2 class="card-title">成員管理</h2>
+                        <p id="manageSub" class="card-sub">-</p>
+                    </div>
+                    <div id="manageTabs" class="segmented" role="tablist" aria-label="成員管理">
+                        <button id="manageTab-watch" type="button" role="tab" data-panel="watch" aria-controls="manageBody">關注名單</button>
+                        <button id="manageTab-changes" type="button" role="tab" data-panel="changes" aria-controls="manageBody">異動與缺額</button>
+                        <button id="manageTab-newcomers" type="button" role="tab" data-panel="newcomers" aria-controls="manageBody">新人追蹤</button>
+                    </div>
+                </div>
+                <div id="manageBody" class="manage-body" role="tabpanel"></div>
             </section>
 
             <section class="layout">
@@ -2106,6 +2415,7 @@
 
     <nav class="tabbar" aria-label="分頁">
         <button class="tab" type="button" data-tab="overview"><svg class="icon"><use href="#i-dashboard" /></svg>總覽</button>
+        <button class="tab" type="button" data-tab="manage"><svg class="icon"><use href="#i-users" /></svg>管理</button>
         <button class="tab" type="button" data-tab="ranking"><svg class="icon"><use href="#i-award" /></svg>排行</button>
         <button class="tab" type="button" data-tab="person"><svg class="icon"><use href="#i-trend" /></svg>個人</button>
     </nav>
@@ -2141,6 +2451,19 @@
         const MEDALS = ["🥇", "🥈", "🥉"];
         const BAR_PERIODS = 8;
         const FULL_PERIOD_RATIO = 0.8;  // 最新一期人數不到前一期的這個比例，視為分數還沒登完
+
+        // 成員管理的判斷標準（README「成員管理」有說明，調整時一起改）
+        const TEAM_CAPACITY = 50;      // 每隊人數上限
+        const LOW_RATIO = 0.5;         // 持續偏低：不到同隊中位數的這個比例…
+        const LOW_PERIODS = 3;         // …而且連續這麼多期
+        const DROP_RATIO = 0.4;        // 突然退步：比自己前幾期的水準低這個比例以上
+        const DROP_BASE_PERIODS = 3;   // 用前幾期當作自己的水準
+        const TOP_RATIO = 0.1;         // 可考慮升隊：同隊前這個比例…
+        const TOP_PERIODS = 2;         // …而且連續這麼多期
+        const NEWCOMER_PERIODS = 3;    // 第一次出現後，前幾期算新人
+        const HISTORY_PERIODS = 6;     // 異動紀錄列出幾期
+        const PEOPLE_LIMIT = 6;        // 名單先顯示幾位，其餘點「顯示全部」
+
         const RELOAD_AFTER = 30 * 60 * 1000;  // 切回畫面時，距離上次讀取超過這個時間就重抓
 
         const COLORS = {
@@ -2160,6 +2483,10 @@
         let rawRows = [];
         let activeNames = new Set();  // 還在隊伍的成員，見 findActiveNames
         let isLatestIncomplete = false;  // 最新一期的分數還沒登完
+        let rosters = [];  // 各期名單，順序和 periods 相同，見 buildRosters
+        let managePanel = "watch";
+        let manageKey = "";  // 上次畫成員管理時的條件，沒變就不重畫
+        const expandedLists = new Set();  // 已點「顯示全部」的名單
         let selectedMember = "";
         let sortState = { key: "rank", dir: "asc" };
         let trendChart = null;
@@ -2175,7 +2502,7 @@
         let lastLoadAt = 0;
 
         // 手機版一次只顯示一個分頁，值是標題列的文字
-        const VIEWS = { overview: "CM記分板", ranking: "成員排行", person: "個人走勢" };
+        const VIEWS = { overview: "CM記分板", manage: "成員管理", ranking: "成員排行", person: "個人走勢" };
         const mobileQuery = window.matchMedia("(max-width: 720px)");
         const viewScroll = {};  // 各分頁離開時的捲動位置
         let currentView = "overview";
@@ -2208,6 +2535,10 @@
             statTopMemberHint: $("statTopMemberHint"),
             statPeriods: $("statPeriods"),
             statPeriodsHint: $("statPeriodsHint"),
+
+            manageSub: $("manageSub"),
+            manageTabs: $("manageTabs"),
+            manageBody: $("manageBody"),
 
             trendCard: $("trendCard"),
             chartTitle: $("chartTitle"),
@@ -2355,6 +2686,7 @@
                     }));
 
                 activeNames = findActiveNames(rawRows);
+                rosters = buildRosters();
 
                 renderFilterOptions();
 
@@ -2392,6 +2724,8 @@
 
             selectedMember = params.get("member") || "";
 
+            if (Object.hasOwn(MANAGE_PANELS, params.get("panel") || "")) managePanel = params.get("panel");
+
             const [sortKey, sortDir] = (params.get("sort") || "").split(":");
 
             if (els.tableHeadRow.querySelector(`[data-sort="${CSS.escape(sortKey || "")}"]`)) {
@@ -2408,6 +2742,8 @@
             if (els.teamFilter.value !== "all") params.set("team", els.teamFilter.value);
             if (selectedMember && selectedMember !== getDefaultMemberName(currentMembers)) params.set("member", selectedMember);
             if (sortState.key !== "rank") params.set("sort", `${sortState.key}:${sortState.dir}`);
+
+            if (managePanel !== "watch") params.set("panel", managePanel);
 
             // 手機版記住目前分頁；有 member 時預設會開個人分頁，所以總覽也要寫出來
             if (mobileQuery.matches && currentView !== (params.has("member") ? "person" : "overview")) {
@@ -2594,8 +2930,325 @@
         }
 
         /************************************************************
+         * 6-1. 成員管理：各期名單與判斷
+         ************************************************************/
+        function median(values) {
+            const sorted = [...values].sort((a, b) => a - b);
+            const mid = Math.floor(sorted.length / 2);
+
+            return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+        }
+
+        // 每期一份名單：all = 有分數的所有人，active = 其中沒有離隊的人，並附上和同隊相比的結果
+        function buildRosters() {
+            return periods.map(period => {
+                const all = new Map();
+
+                rawRows.filter(r => r.period === period.key).forEach(row => {
+                    const other = all.get(row.name);
+                    // 同一期有兩筆（期中換隊）時分數相加，隊伍以沒有離隊的那筆為準
+                    const main = other && row.hasLeft && !other.hasLeft ? other : row;
+
+                    all.set(row.name, {
+                        name: row.name,
+                        team: main.team,
+                        note: main.note,
+                        hasLeft: main.hasLeft,
+                        score: row.score + (other?.score || 0)
+                    });
+                });
+
+                const inTeam = [...all.values()].filter(m => !m.hasLeft);
+                const active = new Map();
+
+                unique(inTeam.map(m => m.team)).forEach(team => {
+                    const members = inTeam.filter(m => m.team === team);
+                    const middle = median(members.map(m => m.score));
+
+                    [...members].sort((a, b) => b.score - a.score).forEach((m, i) => {
+                        active.set(m.name, { ...m, ratio: m.score / middle, teamRank: i + 1, teamSize: members.length });
+                    });
+                });
+
+                return { period, all, active };
+            });
+        }
+
+        // 成員管理看哪一期：跟著時段篩選；全部時段時看最新一期，還沒登完分就先看前一期
+        function getManageIndex() {
+            const selected = els.periodFilter.value;
+            if (selected !== "all") return periodOrder(selected);
+
+            return Math.max(0, rosters.length - (isLatestIncomplete ? 2 : 1));
+        }
+
+        // 從第 index 期往回數，連續幾期都在同一隊而且符合條件
+        function countStreak(name, index, test) {
+            const team = rosters[index].active.get(name)?.team;
+            let count = 0;
+
+            while (index - count >= 0) {
+                const entry = rosters[index - count].active.get(name);
+                if (!entry || entry.team !== team || !test(entry)) break;
+                count += 1;
+            }
+
+            return count;
+        }
+
+        function getWatchLists(index) {
+            const low = [];
+            const drop = [];
+            const top = [];
+
+            rosters[index].active.forEach(m => {
+                const lowStreak = countStreak(m.name, index, e => e.ratio < LOW_RATIO);
+                if (lowStreak >= LOW_PERIODS) low.push({ ...m, streak: lowStreak });
+
+                // 換隊後比較對象不同，前幾期都在同一隊才比
+                if (countStreak(m.name, index, () => true) > DROP_BASE_PERIODS) {
+                    const past = rosters.slice(index - DROP_BASE_PERIODS, index).map(r => r.active.get(m.name).ratio);
+                    const change = 1 - m.ratio / (past.reduce((sum, v) => sum + v, 0) / past.length);
+                    if (change >= DROP_RATIO) drop.push({ ...m, change });
+                }
+
+                if (m.team !== "主隊" && m.team !== "未標註") {
+                    const topStreak = countStreak(m.name, index, e => e.teamRank <= Math.ceil(e.teamSize * TOP_RATIO));
+                    if (topStreak >= TOP_PERIODS) top.push({ ...m, streak: topStreak });
+                }
+            });
+
+            return {
+                low: low.sort((a, b) => a.ratio - b.ratio),
+                drop: drop.sort((a, b) => b.change - a.change),
+                top: top.sort((a, b) => a.teamRank - b.teamRank || b.ratio - a.ratio)
+            };
+        }
+
+        // 和上一期比較。在隊人數 = 上一期 + 新進 − 離開；同一期內加入又離開的人兩邊都會列出
+        function getChanges(index) {
+            const current = rosters[index];
+            const previous = rosters[index - 1];
+            if (!previous) return null;
+
+            const seenBefore = name => rosters.slice(0, index).some(r => r.all.has(name));
+
+            return {
+                joined: [...current.all.values()]
+                    .filter(m => !previous.active.has(m.name))
+                    .map(m => ({ ...m, isBack: seenBefore(m.name) }))
+                    .sort((a, b) => b.score - a.score),
+                left: [...new Map([...previous.active, ...current.all]).values()]
+                    .filter(m => !current.active.has(m.name))
+                    .map(m => ({ ...m, isMidPeriod: current.all.has(m.name) }))
+                    .sort((a, b) => b.score - a.score),
+                moved: [...current.active.values()]
+                    .filter(m => previous.active.has(m.name) && previous.active.get(m.name).team !== m.team)
+                    .map(m => ({ ...m, fromTeam: previous.active.get(m.name).team }))
+            };
+        }
+
+        function getFirstPeriods() {
+            const first = new Map();
+
+            rosters.forEach((roster, i) => roster.all.forEach((_, name) => {
+                if (!first.has(name)) first.set(name, i);
+            }));
+
+            return first;
+        }
+
+        // 新人 = 第一次出現在最近幾期、而且還在隊的人；資料的第一期分不出新舊，不算
+        function getNewcomers(index) {
+            const first = getFirstPeriods();
+            const groups = Array.from({ length: NEWCOMER_PERIODS }, () => []);
+
+            rosters[index].active.forEach(m => {
+                const start = first.get(m.name);
+                if (start > 0 && index - start < NEWCOMER_PERIODS) groups[index - start].push(m);
+            });
+
+            // 留存率：以前的新人，過了 NEWCOMER_PERIODS 期後還在隊的比例
+            const past = [...first].filter(([, start]) => start > 0 && start + NEWCOMER_PERIODS <= index);
+            const stayed = past.filter(([name, start]) => rosters[start + NEWCOMER_PERIODS].active.has(name));
+
+            return {
+                groups: groups.map(list => list.sort((a, b) => a.ratio - b.ratio)),
+                past: past.length,
+                stayed: stayed.length
+            };
+        }
+
+        /************************************************************
          * 7. 畫面更新
          ************************************************************/
+        const MANAGE_PANELS = { watch: renderWatchPanel, changes: renderChangesPanel, newcomers: renderNewcomersPanel };
+
+        const formatPercent = ratio => `${Math.round(ratio * 100)}%`;
+
+        function inSelectedTeam(member) {
+            const team = els.teamFilter.value;
+
+            return team === "all" || member.team === team || member.fromTeam === team;
+        }
+
+        function renderPeople({ id, title, hint, accent, members, detail, tags = m => teamTag(m.team) }) {
+            const isExpanded = expandedLists.has(id);
+            const shown = isExpanded ? members : members.slice(0, PEOPLE_LIMIT);
+
+            return `
+                <section class="people" style="--accent: ${accent}">
+                    <div class="people-head">
+                        <h3>${title}<span>${formatNumber(members.length)} 人</span></h3>
+                        <p>${hint}</p>
+                    </div>
+                    ${members.length ? `<ul>${shown.map(m => `
+                        <li><button type="button" class="person" data-person="${escapeHtml(m.name)}">
+                            <span>
+                                <span class="person-name"><span>${escapeHtml(m.name)}</span>${tags(m)}</span>
+                                <span class="person-detail">${escapeHtml(detail(m))}</span>
+                            </span>
+                            <span class="person-score" title="${formatNumber(m.score)} 分">${formatCompact(m.score)}</span>
+                        </button></li>`).join("")}</ul>` : `<div class="people-empty">沒有符合的成員</div>`}
+                    ${members.length > PEOPLE_LIMIT ? `<button type="button" class="people-more" data-expand="${id}" aria-expanded="${isExpanded}">${isExpanded ? "收合" : `顯示全部 ${formatNumber(members.length)} 人`}</button>` : ""}
+                </section>
+            `;
+        }
+
+        function renderWatchPanel(index) {
+            const { low, drop, top } = getWatchLists(index);
+
+            return `<div class="manage-grid">
+                ${renderPeople({
+                    id: "low", title: "持續偏低", accent: "var(--red)", members: low.filter(inSelectedTeam),
+                    hint: `連續 ${LOW_PERIODS} 期以上，不到同隊中位數的 ${formatPercent(LOW_RATIO)}`,
+                    detail: m => `連續 ${m.streak} 期・本期是同隊中位數的 ${formatPercent(m.ratio)}`
+                })}
+                ${renderPeople({
+                    id: "drop", title: "突然退步", accent: "var(--orange)", members: drop.filter(inSelectedTeam),
+                    hint: `和同隊相比的表現，比自己前 ${DROP_BASE_PERIODS} 期低 ${formatPercent(DROP_RATIO)} 以上`,
+                    detail: m => `比平常低 ${formatPercent(m.change)}・隊內第 ${m.teamRank} 名`
+                })}
+                ${renderPeople({
+                    id: "top", title: "可考慮升隊", accent: "var(--green)", members: top.filter(inSelectedTeam),
+                    hint: `連續 ${TOP_PERIODS} 期以上在隊內前 ${formatPercent(TOP_RATIO)}（主隊除外）`,
+                    detail: m => `隊內第 ${m.teamRank} 名・連續 ${m.streak} 期`
+                })}
+            </div>`;
+        }
+
+        function renderTeamCapacity(index) {
+            const members = [...rosters[index].active.values()];
+            const teams = TEAM_ORDER.filter(t => t !== "未標註")
+                .map(team => ({ team, size: members.filter(m => m.team === team).length }))
+                .filter(t => t.size);
+            if (!teams.length) return `<p class="manage-note">這一期的試算表沒有標示隊伍，無法計算缺額。</p>`;
+
+            const totalOpen = teams.reduce((sum, t) => sum + Math.max(0, TEAM_CAPACITY - t.size), 0);
+            const gapText = size => size === TEAM_CAPACITY ? "已滿"
+                : size < TEAM_CAPACITY ? `缺 ${TEAM_CAPACITY - size} 人` : `超出 ${size - TEAM_CAPACITY} 人`;
+
+            return `
+                <div class="team-caps">${teams.map(({ team, size }) => `
+                    <div class="team-cap">
+                        <div class="team-cap-name"><span class="team-dot" style="background:${TEAM_COLOR[team]}"></span>${team}</div>
+                        <div class="team-cap-value">${size} <small>/ ${TEAM_CAPACITY}</small></div>
+                        <div class="team-cap-gap ${size === TEAM_CAPACITY ? "" : "is-open"}">${gapText(size)}</div>
+                    </div>`).join("")}
+                </div>
+                <p class="manage-note">目前在隊 ${formatNumber(members.length)} 人，共缺 ${formatNumber(totalOpen)} 人（每隊以 ${TEAM_CAPACITY} 人計算）。</p>
+            `;
+        }
+
+        function renderHistory(index) {
+            const start = Math.max(1, index - HISTORY_PERIODS + 1);
+            const rows = rosters.slice(start, index + 1).map((roster, i) => {
+                const { joined, left, moved } = getChanges(start + i);
+                const active = [...roster.active.values()].filter(inSelectedTeam).length;
+
+                return [shortPeriodLabel(roster.period.key), ...[joined, left, moved].map(list => list.filter(inSelectedTeam).length), active];
+            }).reverse();
+
+            return `<div class="history" role="table" aria-label="最近幾期的異動人數">
+                <div class="history-row" role="row">${["開始日", "新進", "離開", "換隊", "在隊"].map(t => `<span role="columnheader">${t}</span>`).join("")}</div>
+                ${rows.map(cells => `<div class="history-row" role="row">${cells.map(c => `<span role="cell">${c}</span>`).join("")}</div>`).join("")}
+            </div>`;
+        }
+
+        function renderChangesPanel(index) {
+            const changes = getChanges(index);
+            if (!changes) return `${renderTeamCapacity(index)}<div class="people-empty">這是第一期，沒有上一期可以比較。</div>`;
+
+            const withNote = (text, m) => m.note ? `${text}・${m.note}` : text;
+
+            return `
+                ${renderTeamCapacity(index)}
+                <div class="manage-grid">
+                    ${renderPeople({
+                        id: "joined", title: "新進", accent: "var(--green)", members: changes.joined.filter(inSelectedTeam),
+                        hint: "上一期不在隊、這一期有分數的人",
+                        detail: m => withNote(`${m.isBack ? "以前待過" : "第一次出現"}${m.hasLeft ? "・期中又離開" : ""}`, m)
+                    })}
+                    ${renderPeople({
+                        id: "left", title: "離開", accent: "var(--red)", members: changes.left.filter(inSelectedTeam),
+                        hint: "分數是離開前最後一期的",
+                        detail: m => withNote(m.isMidPeriod ? "期中離開" : "這一期沒有分數", m)
+                    })}
+                    ${renderPeople({
+                        id: "moved", title: "換隊", accent: "var(--primary)", members: changes.moved.filter(inSelectedTeam),
+                        hint: "和上一期的隊伍不同",
+                        tags: () => "",
+                        detail: m => `${m.fromTeam} → ${m.team}`
+                    })}
+                </div>
+                ${renderHistory(index)}
+            `;
+        }
+
+        function renderNewcomersPanel(index) {
+            const { groups, past, stayed } = getNewcomers(index);
+            const hints = ["剛加入，分數低可能只是進隊晚", "開始能看出是否穩定參與", "下一期起不再列為新人"];
+
+            return `
+                <p class="manage-note">${past
+                    ? `以前的 ${formatNumber(past)} 位新人，${NEWCOMER_PERIODS} 期後還在隊的有 ${formatNumber(stayed)} 位（${formatPercent(stayed / past)}）。`
+                    : "資料還不夠多，暫時算不出新人留存率。"}小號、回歸帳號換了新名字也會算成新人。名單由分數低的排起。</p>
+                <div class="manage-grid">
+                    ${groups.map((members, i) => renderPeople({
+                        id: `new${i}`, title: `第 ${i + 1} 期`, hint: hints[i] || "",
+                        accent: ["var(--primary)", "var(--purple)", "var(--green)"][i] || "var(--primary)",
+                        members: members.filter(inSelectedTeam),
+                        detail: m => `同隊中位數的 ${formatPercent(m.ratio)}・隊內第 ${m.teamRank} / ${m.teamSize} 名`
+                    })).join("")}
+                </div>
+            `;
+        }
+
+        function renderManage() {
+            const key = [generatedAt, els.periodFilter.value, els.teamFilter.value, managePanel, ...expandedLists].join("|");
+            if (key === manageKey && rosters.length) return;
+            manageKey = key;
+
+            els.manageTabs.querySelectorAll("[data-panel]").forEach(tab => {
+                const active = tab.dataset.panel === managePanel;
+                tab.setAttribute("aria-selected", active);
+                tab.tabIndex = active ? 0 : -1;
+            });
+            els.manageBody.setAttribute("aria-labelledby", `manageTab-${managePanel}`);
+
+            if (!rosters.length) {
+                els.manageSub.textContent = "-";
+                els.manageBody.innerHTML = `<div class="people-empty">${escapeHtml(loadError || (isLoading ? "資料讀取中..." : "目前沒有資料。"))}</div>`;
+                return;
+            }
+
+            const index = getManageIndex();
+            const isWaiting = isLatestIncomplete && els.periodFilter.value === "all";
+
+            els.manageSub.textContent = `${rosters[index].period.label}${isWaiting ? "（最新一期還沒登完分）" : ""}・點名字看個人走勢`;
+            els.manageBody.innerHTML = MANAGE_PANELS[managePanel](index);
+        }
+
         function fillSelect(select, options, placeholder) {
             const old = select.value;
 
@@ -3149,6 +3802,7 @@
             renderTable(members);
             renderTrendChart(members);
             renderGauge(members);
+            renderManage();
 
             if (rawRows.length) renderPeriodChart();
             if (urlStateApplied) syncUrl();
@@ -3167,9 +3821,29 @@
                 return;
             }
 
-            if (scroll && els.trendCard.getBoundingClientRect().top < 0) {
+            // 走勢卡不在畫面上時（在排行上方、管理名單下方）才捲過去
+            const { top } = els.trendCard.getBoundingClientRect();
+
+            if (scroll && (top < 0 || top > window.innerHeight / 2)) {
                 els.trendCard.scrollIntoView({ behavior: "smooth", block: "start" });
             }
+        }
+
+        // 從管理名單點進個人走勢；目前的篩選裡沒有這個人（例如已經離開）時，先清掉篩選
+        function openPerson(name) {
+            if (!currentMembers.some(m => m.name === name)) {
+                clearFilters();
+                showToast("已改成顯示全部時段和隊伍");
+            }
+
+            selectMember(name, { scroll: true });
+        }
+
+        function setManagePanel(panel) {
+            managePanel = panel;
+            expandedLists.clear();
+            renderManage();
+            syncUrl();
         }
 
         // 同一欄再選一次就反向
@@ -3362,6 +4036,35 @@
         els.sortSelect.addEventListener("change", () => sortBy(els.sortSelect.value));
         els.sortDirBtn.addEventListener("click", () => sortBy(sortState.key));
 
+        els.manageTabs.addEventListener("click", event => {
+            const tab = event.target.closest("[data-panel]");
+            if (tab) setManagePanel(tab.dataset.panel);
+        });
+
+        els.manageTabs.addEventListener("keydown", event => {
+            const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+            if (!step) return;
+
+            const panels = Object.keys(MANAGE_PANELS);
+            setManagePanel(panels.at((panels.indexOf(managePanel) + step) % panels.length));
+            $(`manageTab-${managePanel}`).focus();
+        });
+
+        els.manageBody.addEventListener("click", event => {
+            const person = event.target.closest("[data-person]");
+            if (person) {
+                openPerson(person.dataset.person);
+                return;
+            }
+
+            const id = event.target.closest("[data-expand]")?.dataset.expand;
+            if (!id) return;
+
+            if (!expandedLists.delete(id)) expandedLists.add(id);
+            renderManage();
+            els.manageBody.querySelector(`[data-expand="${id}"]`).focus();
+        });
+
         els.memberTableBody.addEventListener("click", event => {
             if (event.target.closest("[data-action='clear-filters']")) {
                 clearFilters();
@@ -3386,10 +4089,11 @@
         });
 
         /************************************************************
-         * 10. 手機版分頁（總覽 / 排行 / 個人），桌機版三個分頁的內容同時顯示
+         * 10. 手機版分頁（總覽 / 管理 / 排行 / 個人），桌機版所有分頁的內容同時顯示
          ************************************************************/
         function showView(view, { push = false, toTop = false } = {}) {
             const changed = view !== currentView;
+            const from = currentView;
 
             if (changed) viewScroll[currentView] = window.scrollY;
             currentView = view;
@@ -3403,8 +4107,8 @@
 
             if (!mobileQuery.matches) return;
 
-            // 從排行點進個人時多留一筆紀錄，手機的「返回」才會回到排行，而不是離開 App
-            if (push && changed) history.pushState({ view, fromRanking: true }, "");
+            // 從排行或管理點進個人時多留一筆紀錄，手機的「返回」才會回到原本的分頁，而不是離開 App
+            if (push && changed) history.pushState({ view, from }, "");
             if (urlStateApplied) syncUrl();
 
             if (changed) {
@@ -3433,8 +4137,8 @@
             const tab = event.target.closest("[data-tab]");
             if (!tab) return;
 
-            // 上一筆紀錄就是排行，直接退回去，瀏覽紀錄才不會越堆越多
-            if (tab.dataset.tab === "ranking" && currentView !== "ranking" && history.state?.fromRanking) history.back();
+            // 上一筆紀錄就是要去的分頁，直接退回去，瀏覽紀錄才不會越堆越多
+            if (tab.dataset.tab !== currentView && history.state?.from === tab.dataset.tab) history.back();
             else showView(tab.dataset.tab);
         });
 
