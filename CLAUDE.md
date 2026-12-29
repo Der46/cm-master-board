@@ -55,6 +55,7 @@ The workflow commits `data/` only if it changed (`Update score data YYYY-MM-DD H
 - Score: the score-keyword column (a `小計` match is only a segment subtotal, so the untitled column after the last labelled header is used instead); else the sum of score-like headers; else the column **after** the last labelled header (untitled total column). Rows with score ≤ 0 are dropped. `parse_score` accepts only plain integers / comma-grouped numbers.
 - `clean_name` normalises names so the same person merges across periods: strips roster number prefixes (`35.明志`), converts full-width brackets to half-width, removes spaces around brackets.
 - `returning_player_name`: rows named `回歸` / `回歸(…)` take the member name from the note column, and the `回歸(…)` marker moves into the note.
+- Whitespace and line breaks inside header cells are removed before matching keywords (`隊\n伍` → `隊伍`).
 - Team: the team column via `normalize_team`, else 主隊 / 二隊 / 三隊 / 四隊 found in the sheet name or row, else 未標註.
 - `mark_inactive`: with `小計` columns, a record gets `"inactive": true` when the member has no score in the last `RECENT_SEGMENTS` subtotals their team has filled in (left mid-period). The key is absent otherwise.
 - A period's `key` is the tab's gid (a string; gid `0` is valid).

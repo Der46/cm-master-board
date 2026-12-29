@@ -259,7 +259,8 @@ def parse_sheet(sheet_name: str, values):
         return []
 
     header_index = find_header_row(values)
-    header_row = [text(v) for v in values[header_index]]
+    # 標題為了排版常在中間換行（「隊\n伍」），去掉空白才比對得到關鍵字
+    header_row = [re.sub(r"\s+", "", text(v)) for v in values[header_index]]
 
     # 資料列可能比表頭長（例如總分欄沒有標題），表頭補齊到最長的資料列
     width = max(len(r) for r in values[header_index:])
