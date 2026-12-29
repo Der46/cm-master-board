@@ -29,6 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 SHEETS_DIR = DATA_DIR / "sheets"
+ALIASES_PATH = Path(__file__).resolve().parent / "name_aliases.json"
 
 NAME_KEYWORDS = ["成員", "成員名稱", "隊員", "隊員名稱", "姓名", "名稱", "名字", "暱稱", "玩家", "玩家名稱", "Name", "name"]
 TEAM_KEYWORDS = ["隊伍", "隊別", "團隊", "組別", "Team", "team"]
@@ -40,9 +41,9 @@ HEADER_NAME_KEYWORDS = ["成員", "成員名稱", "隊員", "姓名", "名稱", 
 HEADER_SCORE_KEYWORDS = ["總分", "合計", "總計", "累計", "總合", "總和", "得分", "分數", "Score", "score", "Total", "total"]
 
 SCORE_EXCLUDE_KEYWORDS = ["日期", "時間", "進隊", "入隊", "退隊", "備註", "說明", "名稱", "姓名", "成員", "隊伍", "隊別", "團隊", "組別", "gid", "sheet"]
-BANNED_NAMES = {"主隊", "二隊", "三隊", "四隊", "總分", "合計", "小計", "隊伍", "備註", "成員", "姓名", "名稱", "團隊", "分數"}
+BANNED_NAMES = {"主隊", "二隊", "三隊", "四隊", "五隊", "總分", "合計", "小計", "隊伍", "備註", "成員", "姓名", "名稱", "團隊", "分數"}
 
-TEAM_ORDER = ["主隊", "二隊", "三隊", "四隊"]
+TEAM_ORDER = ["主隊", "二隊", "三隊", "四隊", "五隊"]
 UNKNOWN_TEAM = "未標註"
 
 SUBTOTAL_KEYWORD = "小計"
@@ -136,6 +137,8 @@ def normalize_team(value) -> str:
         return "三隊"
     if "四" in t or "4" in t:
         return "四隊"
+    if "五" in t or "5" in t:
+        return "五隊"
     return t
 
 
@@ -149,6 +152,16 @@ def detect_team(sheet_name: str, row_values) -> str:
 
 def is_date_like(value: str) -> bool:
     return bool(re.search(r"\d{4}[/-]\d{1,2}[/-]\d{1,2}", value) or re.fullmatch(r"\d{1,2}[/-]\d{1,2}", value))
+
+
+def is_formula_error(value: str) -> bool:
+    """試算表公式錯誤，例如 #VALUE!、#REF!、#N/A、#DIV/0!。"""
+    return bool(re.fullmatch(r"#[A-Z/0]+[!?]?", value))
+
+
+def warn(message: str):
+    """GitHub Actions 會把 ::warning:: 開頭的輸出顯示在執行結果頁面上。"""
+    print(f"::warning::{message}")
 
 
 def parse_score(value) -> float:
@@ -293,6 +306,9 @@ def parse_sheet(sheet_name: str, values):
         if not name:
             # 沒有成員欄時，取第一個看起來像名字的格子
             name = clean_name(next((v for v in cells if v and not is_invalid_name(v) and not parse_score(v) and len(v) <= 30), ""))
+            if is_date_like(name):
+                # 姓名格空白時會取到進隊日期，標示清楚，同一人跨時段仍能合併
+                name = f"未填姓名({name})"
         if is_invalid_name(name):
             continue
 
@@ -308,6 +324,8 @@ def parse_sheet(sheet_name: str, values):
         if not score and not score_h and trailing_h:
             score = parse_score(row.get(trailing_h))
         if score <= 0:
+            if score_h and is_formula_error(row.get(score_h, "")):
+                warn(f"{sheet_name} 的「{name}」總分是 {row[score_h]}，這一期沒有算進去，請修正試算表。")
             continue
 
         team_cell = row.get(team_h, "") if team_h else ""
@@ -401,9 +419,38 @@ def load_sheets():
 
 
 # ==========================================================
+# 改名合併（name_aliases.json）
+# ==========================================================
+def load_aliases():
+    """
+    讀取改名對照表：[{"from": 舊名字, "to": 新名字, "until": 舊名字最後使用日期}, ...]。
+    until 之後才出現的同名成員視為另一個人，不會被合併。
+    """
+    aliases = json.loads(ALIASES_PATH.read_text(encoding="utf-8")) if ALIASES_PATH.exists() else []
+    return {a["from"]: a for a in aliases}
+
+
+def apply_aliases(rows, info, aliases):
+    """把這一期的舊名字換成新名字；新舊名字同時出現代表是不同帳號，維持原樣並提出警告。"""
+    names = {r["name"] for r in rows}
+
+    def current_name(name):
+        alias = aliases.get(name)
+        if not alias or info["start"] > alias["until"]:
+            return name
+        if alias["to"] in names:
+            warn(f"{info['label']} 同時有「{name}」和「{alias['to']}」，沒有合併，請檢查 name_aliases.json。")
+            return name
+        return alias["to"]
+
+    return [{**r, "name": current_name(r["name"])} for r in rows]
+
+
+# ==========================================================
 # 輸出
 # ==========================================================
 def build(raw_sheets, generated_at):
+    aliases = load_aliases()
     periods = []
     records = []
 
@@ -413,7 +460,7 @@ def build(raw_sheets, generated_at):
             continue
 
         key = str(sheet.get("gid") or sheet["sheetName"])
-        rows = parse_sheet(sheet["sheetName"], sheet.get("values", []))
+        rows = apply_aliases(parse_sheet(sheet["sheetName"], sheet.get("values", [])), info, aliases)
         print(f"  {sheet['sheetName']}: {len(rows)} 筆")
 
         periods.append({"key": key, "sheetName": sheet["sheetName"], **info})

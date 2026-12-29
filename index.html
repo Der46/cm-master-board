@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- 成員名單只給群組內看，不讓搜尋引擎收錄 -->
+    <meta name="robots" content="noindex, nofollow" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
 
     <title>CM大佬群專用記分板</title>
@@ -48,6 +50,8 @@
             --orange-soft: #fff1e7;
             --purple: #7c3aed;
             --purple-soft: #f3edff;
+            --pink: #be185d;
+            --pink-soft: #fdeef6;
             --gray-soft: #f1f2f5;
 
             --radius: 16px;
@@ -511,6 +515,7 @@
 
         .side-stack {
             display: grid;
+            grid-template-columns: minmax(0, 1fr);
             gap: 16px;
             align-content: start;
         }
@@ -894,6 +899,17 @@
             font-weight: 600;
         }
 
+        /* 備註欄會吃掉剩餘寬度，名字欄要自己撐開，否則會被壓成一個字寬；太長才換行 */
+        .member-text {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2px 8px;
+            width: max-content;
+            max-width: 280px;
+            overflow-wrap: anywhere;
+        }
+
         .avatar {
             display: grid;
             place-items: center;
@@ -966,6 +982,11 @@
         .tag.fourth {
             background: var(--purple-soft);
             color: var(--purple);
+        }
+
+        .tag.fifth {
+            background: var(--pink-soft);
+            color: var(--pink);
         }
 
         /* ==========================================================
@@ -1145,8 +1166,8 @@
             }
         }
 
-        /* 平板：排行表縮小間距、長名字換行，避免左右捲動 */
-        @media (max-width: 1200px) {
+        /* 平板、小筆電：排行表縮小間距、長名字換行，避免左右捲動 */
+        @media (max-width: 1400px) {
             table {
                 min-width: 0;
             }
@@ -1162,8 +1183,8 @@
                 padding-left: 16px;
             }
 
-            .member {
-                min-width: 120px;
+            .member-text {
+                max-width: 170px;
             }
 
             .avatar {
@@ -1174,6 +1195,19 @@
             th:nth-child(7),
             td:nth-child(7) {
                 display: none;
+            }
+        }
+
+        /* 直式平板，以及側邊欄還在的橫式平板：表格可用寬度最少，再縮一點 */
+        @media (max-width: 820px), (min-width: 961px) and (max-width: 1080px) {
+            th,
+            td {
+                padding-left: 6px;
+                padding-right: 6px;
+            }
+
+            .member-text {
+                max-width: 112px;
             }
         }
 
@@ -1601,7 +1635,17 @@
             .member {
                 min-width: 0;
                 font-size: 15px;
-                overflow-wrap: anywhere;
+            }
+
+            .member-text {
+                width: auto;
+                max-width: none;
+                min-width: 0;
+            }
+
+            .member-text .tag {
+                padding: 2px 8px;
+                font-size: 11px;
             }
 
             td.score {
@@ -1661,6 +1705,21 @@
 
             .empty .link-btn {
                 min-height: 44px;
+            }
+
+            /* 最窄的手機：縮小名次欄和分數，名字才不會擠成好幾行 */
+            @media (max-width: 350px) {
+                tbody tr[data-member] {
+                    grid-template-columns: 30px minmax(0, 1fr) auto auto;
+                    column-gap: 5px;
+                    padding-left: 8px;
+                    padding-right: 10px;
+                }
+
+                .member,
+                td.score {
+                    font-size: 14px;
+                }
             }
 
             /* 底部分頁 */
@@ -2045,9 +2104,9 @@
          ************************************************************/
         const DATA_URL = "./data/scores.json";
 
-        const TEAM_ORDER = ["主隊", "二隊", "三隊", "四隊", "未標註"];
-        const TEAM_CLASS = { 主隊: "main", 二隊: "second", 三隊: "third", 四隊: "fourth", 未標註: "unknown" };
-        const TEAM_COLOR = { 主隊: "#2563eb", 二隊: "#16a34a", 三隊: "#f97316", 四隊: "#7c3aed", 未標註: "#9ca3af" };
+        const TEAM_ORDER = ["主隊", "二隊", "三隊", "四隊", "五隊", "未標註"];
+        const TEAM_CLASS = { 主隊: "main", 二隊: "second", 三隊: "third", 四隊: "fourth", 五隊: "fifth", 未標註: "unknown" };
+        const TEAM_COLOR = { 主隊: "#2563eb", 二隊: "#16a34a", 三隊: "#f97316", 四隊: "#7c3aed", 五隊: "#db2777", 未標註: "#9ca3af" };
         const MEDALS = ["🥇", "🥈", "🥉"];
         const BAR_PERIODS = 8;
         const FULL_PERIOD_RATIO = 0.8;  // 最新一期人數不到前一期的這個比例，視為分數還沒登完
@@ -2069,6 +2128,7 @@
         let periodByKey = new Map();
         let rawRows = [];
         let activeNames = new Set();  // 還在隊伍的成員，見 findActiveNames
+        let isLatestIncomplete = false;  // 最新一期的分數還沒登完
         let selectedMember = "";
         let sortState = { key: "rank", dir: "asc" };
         let trendChart = null;
@@ -2244,10 +2304,14 @@
                 generatedAt = data.generatedAt;
                 loadError = "";
 
-                periods = Array.isArray(data.periods) ? data.periods : [];
+                const records = Array.isArray(data.records) ? data.records : [];
+                const scoredKeys = new Set(records.map(r => r.period));
+
+                // 新分頁剛建好、還沒有人登分時先不列入，才不會影響出席率和期數
+                periods = (Array.isArray(data.periods) ? data.periods : []).filter(p => scoredKeys.has(p.key));
                 periodByKey = new Map(periods.map((p, index) => [p.key, { ...p, order: index }]));
 
-                rawRows = (Array.isArray(data.records) ? data.records : [])
+                rawRows = records
                     .filter(r => periodByKey.has(r.period))
                     .map(r => ({
                         period: r.period,
@@ -2255,8 +2319,8 @@
                         name: normalizeText(r.name),
                         team: normalizeText(r.team) || "未標註",
                         score: Number(r.score) || 0,
-                        note: normalizeText(r.note),
-                        inactive: Boolean(r.inactive)
+                        note: publicNote(normalizeText(r.note)),
+                        hasLeft: Boolean(r.inactive) || isLeavingNote(normalizeText(r.note))
                     }));
 
                 activeNames = findActiveNames(rawRows);
@@ -2354,14 +2418,19 @@
             return `${m}/${d}`;
         }
 
+        // 提到成績不佳、淘汰、移除的備註是管理用的，不顯示也不能搜尋
+        function publicNote(note) {
+            return /成績|末位|淘汰|剔除|剃除|移除|太差|請.{0,3}退|叫退/.test(note) ? "" : note;
+        }
+
         // 備註寫了退隊 / 離隊 / 淘汰，而且後面沒有再寫入隊或回歸（例如「5/3退隊 5/11入隊」算還在隊）
         function isLeavingNote(note) {
-            const lastLeave = [...note.matchAll(/退隊|離隊|離開|退遊|淘汰|自行退|[自已先假\d]退/g)].at(-1);
+            const lastLeave = [...note.matchAll(/退隊|離隊|離開|退遊|淘汰|剔除|剃除|移除|自行退|[自已先假\d]退/g)].at(-1);
 
             return Boolean(lastLeave) && !/入|回歸/.test(note.slice(lastLeave.index));
         }
 
-        // 還在隊伍的成員 = 最新一期有分數、不是期中離開（inactive，由 fetch_sheets.py 標記），且備註沒有寫退隊的人
+        // 還在隊伍的成員 = 最新一期有分數、而且沒有離隊（hasLeft：備註寫了退隊，或 fetch_sheets.py 標記期中離開）的人
         // 新的一期剛開始、分數還沒登完時，連前一期一起算，避免還沒登分的人先消失
         function findActiveNames(rows) {
             const rowsByPeriod = periods
@@ -2371,12 +2440,12 @@
             const previous = rowsByPeriod.at(-2) || [];
 
             const latestNames = new Set(latest.map(r => r.name));
-            const isIncomplete = latestNames.size < new Set(previous.map(r => r.name)).size * FULL_PERIOD_RATIO;
-            const candidates = isIncomplete
+            isLatestIncomplete = latestNames.size < new Set(previous.map(r => r.name)).size * FULL_PERIOD_RATIO;
+            const candidates = isLatestIncomplete
                 ? [...latest, ...previous.filter(r => !latestNames.has(r.name))]
                 : latest;
 
-            return new Set(candidates.filter(r => !r.inactive && !isLeavingNote(r.note)).map(r => r.name));
+            return new Set(candidates.filter(r => !r.hasLeft).map(r => r.name));
         }
 
         // 沒有搜尋時只列出還在隊伍的成員；用上方搜尋時，離隊的人也列出來
@@ -2399,9 +2468,7 @@
                         teams: [],
                         notes: [],
                         total: 0,
-                        max: 0,
-                        min: Infinity,
-                        count: 0
+                        periodScores: new Map()  // 同一期可能有兩筆（例如期中換隊），合併成一期計算
                     });
                 }
 
@@ -2410,9 +2477,7 @@
                 item.teams.push(row.team);
                 item.notes.push(row.note);
                 item.total += row.score;
-                item.max = Math.max(item.max, row.score);
-                item.min = Math.min(item.min, row.score);
-                item.count += 1;
+                item.periodScores.set(row.period, (item.periodScores.get(row.period) || 0) + row.score);
             });
 
             // 名次只排還在隊伍的成員，已離隊的人是 null
@@ -2424,8 +2489,10 @@
                     ...item,
                     rank: activeNames.has(item.name) ? ++activeCount : null,
                     isActive: activeNames.has(item.name),
-                    avg: item.count ? item.total / item.count : 0,
-                    min: item.min === Infinity ? 0 : item.min,
+                    count: item.periodScores.size,
+                    avg: item.total / item.periodScores.size,
+                    max: Math.max(...item.periodScores.values()),
+                    min: Math.min(...item.periodScores.values()),
                     teams: TEAM_ORDER.filter(t => item.teams.includes(t))
                         .concat(unique(item.teams).filter(t => !TEAM_ORDER.includes(t))),
                     notesText: compactText(item.notes, "；")
@@ -2524,7 +2591,8 @@
         }
 
         function renderTeamNav() {
-            const rows = getFilteredRows({ ignoreKeyword: true, team: "all" });
+            // 和排行列表一致，只算還在隊伍的人
+            const rows = getFilteredRows({ ignoreKeyword: true, team: "all" }).filter(r => activeNames.has(r.name));
             const countOf = team => unique(rows.filter(r => team === "all" || r.team === team).map(r => r.name)).length;
             const current = els.teamFilter.value;
 
@@ -2645,7 +2713,7 @@
             } else {
                 els.statMembersDelta.innerHTML = "";
                 els.statTotalDelta.innerHTML = "";
-                els.statMembersHint.textContent = period === "all" ? "全部時段的不重複成員" : "第一期，無上一期可比較";
+                els.statMembersHint.textContent = period === "all" ? `歷來不重複成員，在隊 ${formatNumber(members.filter(m => m.isActive).length)} 位` : "第一期，無上一期可比較";
                 els.statTotalHint.textContent = period === "all" ? "全部時段累計" : "第一期，無上一期可比較";
             }
         }
@@ -2730,7 +2798,7 @@
                         <span>${member.rank && member.rank <= 3 ? `<span aria-hidden="true">${MEDALS[member.rank - 1]}</span> ${member.rank}` : rankLabel(member)}</span>
                     </td>
                     <td data-label="成員">
-                        <span class="member"><span class="avatar" aria-hidden="true">${escapeHtml([...member.name][0] || "?")}</span>${escapeHtml(member.name)}${leftTag(member)}</span>
+                        <span class="member"><span class="avatar" aria-hidden="true">${escapeHtml([...member.name][0] || "?")}</span><span class="member-text"><span>${escapeHtml(member.name)}</span>${leftTag(member)}</span></span>
                     </td>
                     <td data-label="隊伍"><span>${member.teams.map(teamTag).join("") || "-"}</span></td>
                     <td data-label="總分" class="num score">${formatNumber(member.total)}</td>
@@ -3005,7 +3073,9 @@
                     .filter(r => r.name === member.name)
                     .map(r => r.period));
                 const first = Math.min(...own.map(periodOrder));
-                const possible = periods.length - first;
+                // 最新一期還沒登完分時，還沒有分數的人先不算缺席
+                const isPending = isLatestIncomplete && !own.includes(periods.at(-1).key);
+                const possible = periods.length - first - (isPending ? 1 : 0);
 
                 ratio = possible ? own.length / possible : 0;
                 els.gaugeValue.textContent = `${Math.round(ratio * 100)}%`;
