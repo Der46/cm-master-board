@@ -561,6 +561,7 @@
         /* 卡片內的搜尋框（走勢卡的成員搜尋、排行搜尋） */
         .combo,
         .field-search {
+            display: block;
             position: relative;
             flex: none;
             width: 220px;
@@ -1523,24 +1524,43 @@
                 min-height: 44px;
             }
 
-            /* 排行分頁：搜尋、排序工具列 */
-            #rankingCard .card-head {
-                padding: 12px 12px 0;
+            /* 排行分頁：搜尋、排序工具列
+               外層用 display: contents 攤平，搜尋框才能在整張卡片的範圍內固定在上方；
+               clip 只裁圓角，不像 hidden 會讓 sticky 失效 */
+            #rankingCard {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                column-gap: 10px;
+                overflow: clip;
+            }
+
+            #rankingCard :is(.card-head, .table-tools) {
+                display: contents;
             }
 
             #rankingCard .card-head > :first-child {
                 display: none;
             }
 
-            .table-tools {
-                flex: 1;
-                flex-wrap: wrap;
+            #rankingCard .table-wrap {
+                flex: 0 0 100%;
                 min-width: 0;
+            }
+
+            .rank-search-bar {
+                position: sticky;
+                top: calc(var(--appbar-h) + var(--filter-h));
+                z-index: 5;
+                flex: 0 0 100%;
+                padding: 10px 12px;
+                background: var(--card);
             }
 
             .sort-tools {
                 display: flex;
                 gap: 8px;
+                margin-left: 12px;
             }
 
             .sort-tools .pill-select {
@@ -1555,10 +1575,19 @@
 
             #resultCount {
                 margin-left: auto;
+                margin-right: 12px;
+                color: var(--muted);
+                font-size: 12px;
+                white-space: nowrap;
             }
 
             #clearFiltersBtn {
                 min-height: 44px;
+                margin: 0 12px 0 2px;
+            }
+
+            #resultCount:has(+ #clearFiltersBtn:not([hidden])) {
+                margin-right: 0;
             }
 
             /* table → App 清單：名次 | 名字、隊伍 | 總分、平均與期數 */
@@ -2035,10 +2064,12 @@
                         <p class="card-sub">只列出還在隊伍的成員，已離隊的人用搜尋可以找到，但不排名次。點欄位標題排序，點任一列切換個人走勢。</p>
                     </div>
                     <div class="table-tools">
-                        <label class="field-search">
-                            <svg class="icon"><use href="#i-search" /></svg>
-                            <input id="rankSearch" type="search" placeholder="搜尋成員名次..." autocomplete="off" aria-label="在排行中搜尋成員" />
-                        </label>
+                        <div class="rank-search-bar">
+                            <label class="field-search">
+                                <svg class="icon"><use href="#i-search" /></svg>
+                                <input id="rankSearch" type="search" placeholder="搜尋成員名次..." autocomplete="off" aria-label="在排行中搜尋成員" />
+                            </label>
+                        </div>
                         <div class="sort-tools">
                             <label class="pill-select">
                                 <svg class="icon"><use href="#i-sort" /></svg>
@@ -3182,6 +3213,17 @@
             document.body.appendChild(button);
         }
 
+        // 手機版滑到一半時搜尋，把結果的第一筆帶回固定的搜尋框下方
+        function showFirstResult() {
+            if (!mobileQuery.matches) return;
+
+            const barBottom = document.querySelector(".rank-search-bar").getBoundingClientRect().bottom;
+            const listTop = els.memberTableBody.getBoundingClientRect().top;
+
+            if (listTop < barBottom) window.scrollBy({ top: listTop - barBottom, behavior: "instant" });
+            updateBackToFirstButtonVisibility();
+        }
+
         function updateBackToFirstButtonVisibility() {
             const button = document.getElementById("backToFirstBtn");
             if (!button) return;
@@ -3223,6 +3265,7 @@
         els.rankSearch.addEventListener("input", debounce(() => {
             renderTable(currentMembers);
             renderFilterActions(currentMembers);
+            showFirstResult();
         }, 150));
 
         els.barPrev.addEventListener("click", () => {
